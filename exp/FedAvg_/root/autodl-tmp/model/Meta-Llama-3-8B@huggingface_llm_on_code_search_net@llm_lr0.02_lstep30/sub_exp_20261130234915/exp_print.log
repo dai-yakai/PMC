@@ -1,0 +1,1068 @@
+2026-11-30 23:49:15,396 (logging:132) INFO: the current machine is at 127.0.0.1
+2026-11-30 23:49:15,397 (logging:134) INFO: the current dir is /root/PMC_1
+2026-11-30 23:49:15,397 (logging:135) INFO: the output dir is exp/FedAvg_/root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm_on_code_search_net@llm_lr0.02_lstep30/sub_exp_20261130234915
+2026-11-30 23:49:16,547 (dataloader:321) INFO: Loading code search net data file...
+2026-11-30 23:49:32,105 (dataloader:344) INFO: Subsample python with rate 0.1: the sample size is # 41217 (the raw size is 412178).
+2026-11-30 23:49:37,974 (dataloader:344) INFO: Subsample javascript with rate 0.1: the sample size is # 12388 (the raw size is 123889).
+2026-11-30 23:49:53,264 (dataloader:344) INFO: Subsample java with rate 0.1: the sample size is # 45445 (the raw size is 454451).
+2026-11-30 23:49:54,882 (dataloader:344) INFO: Subsample ruby with rate 0.1: the sample size is # 4879 (the raw size is 48791).
+2026-11-30 23:50:12,445 (dataloader:344) INFO: Subsample php with rate 0.1: the sample size is # 52371 (the raw size is 523712).
+2026-11-30 23:50:22,595 (dataloader:344) INFO: Subsample go with rate 0.1: the sample size is # 31783 (the raw size is 317832).
+2026-11-30 23:54:12,273 (base_translator:120) WARNING: Cannot access train label distribution for splitter, split dataset without considering train label.
+2026-11-30 23:54:23,298 (config:243) INFO: the used configs are: 
+FedSteer:
+  use: False
+adapter:
+  use: False
+aggregator:
+  BFT_args:
+    
+  byzantine_node_num: 0
+  inside_weight: 1.0
+  num_agg_groups: 1
+  num_agg_topk: []
+  outside_weight: 0.0
+  robust_rule: fedavg
+asyn:
+  aggregator: goal_achieved
+  broadcast_manner: after_aggregating
+  min_received_num: 6
+  min_received_rate: -1.0
+  overselection: False
+  staleness_discount_factor: 0.5
+  staleness_toleration: 5
+  time_budget: 0
+  use: True
+attack:
+  alpha_TV: 0.001
+  alpha_prop_loss: 0
+  attack_method: 
+  attacker_id: -1
+  classifier_PIA: randomforest
+  edge_num: 100
+  edge_path: edge_data/
+  freq: 10
+  info_diff_type: l2
+  inject_round: 0
+  insert_round: 100000
+  label_type: dirty
+  max_ite: 400
+  mean: [0.9637]
+  mia_is_simulate_in: False
+  mia_simulate_in_round: 20
+  pgd_eps: 2
+  pgd_lr: 0.1
+  pgd_poisoning: False
+  poison_ratio: 0.5
+  reconstruct_lr: 0.01
+  reconstruct_optim: Adam
+  scale_para: 1.0
+  scale_poisoning: False
+  self_epoch: 6
+  self_lr: 0.05
+  self_opt: False
+  setting: fix
+  std: [0.1592]
+  target_label_ind: -1
+  trigger_path: trigger/
+  trigger_type: edge
+backend: torch
+cfg_file: 
+check_completeness: False
+criterion:
+  type: MSELoss
+data:
+  args: []
+  batch_size: 64
+  cSBM_phi: [0.5, 0.5, 0.5]
+  cache_dir: 
+  consistent_label_distribution: True
+  drop_last: False
+  file_path: 
+  hetero_data_name: []
+  hetero_synth_batch_size: 32
+  hetero_synth_feat_dim: 128
+  hetero_synth_prim_weight: 0.5
+  is_debug: False
+  label_list: []
+  loader: 
+  matched: True
+  max_query_len: 128
+  max_seq_len: 384
+  max_tgt_len: 128
+  num_contrast: 0
+  num_labels: 2
+  num_of_client_for_data: []
+  num_steps: 30
+  num_workers: 0
+  pre_transform: []
+  quadratic:
+    dim: 1
+    max_curv: 12.5
+    min_curv: 0.02
+  root: /root/autodl-tmp/data/code_search_net/csn_raw
+  save_data: False
+  server_holds_all: False
+  shuffle: True
+  sizes: [10, 5]
+  splits: [0.89, 0.1, 0.01]
+  splitter: lda
+  splitter_args: []
+  subsample: 0.1
+  target_transform: []
+  test_pre_transform: []
+  test_target_transform: []
+  test_transform: []
+  transform: []
+  trunc_stride: 128
+  type: code_search_net@llm
+  val_pre_transform: []
+  val_target_transform: []
+  val_transform: []
+  walk_length: 2
+dataloader:
+  batch_size: 1
+  drop_last: False
+  num_steps: 30
+  num_workers: 0
+  pin_memory: False
+  shuffle: True
+  sizes: [10, 5]
+  theta: -1
+  type: base
+  walk_length: 2
+device: 0
+distribute:
+  use: False
+early_stop:
+  delta: 0.0
+  improve_indicator_mode: best
+  patience: 0
+eval:
+  best_res_update_round_wise_key: val_loss
+  count_flops: True
+  freq: 50
+  metrics: ['loss']
+  monitoring: []
+  report: ['weighted_avg', 'avg', 'fairness', 'raw']
+  split: ['test', 'val']
+eval_device: -1
+expname: FedAvg_/root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm_on_code_search_net@llm_lr0.02_lstep30
+expname_tag: 
+feat_engr:
+  num_bins: 5
+  scenario: hfl
+  secure:
+    dp:
+      
+    encrypt:
+      type: dummy
+    key_size: 3072
+    type: encrypt
+  selec_threshold: 0.05
+  selec_woe_binning: quantile
+  type: 
+federate:
+  atc_load_from: 
+  atc_vanilla: False
+  client_idx_for_local_train: 0
+  client_num: 6
+  data_weighted_aggr: False
+  freeze_A: False
+  ignore_weight: False
+  join_in_info: []
+  make_global_eval: False
+  master_addr: 127.0.0.1
+  master_port: 29500
+  merge_test_data: False
+  merge_val_data: False
+  method: FedAvg
+  mode: standalone
+  online_aggr: False
+  process_num: 1
+  resource_info_file: 
+  restore_from: 
+  sample_client_num: 6
+  sample_client_rate: -1.0
+  sampler: uniform
+  save_client_model: False
+  save_freq: -1
+  save_to: exp/fed_csn_llama3_lora8
+  share_local_model: True
+  total_round_num: 500
+  unseen_clients_rate: 0.0
+  use_diff: False
+  use_ss: False
+fedopt:
+  use: False
+fedprox:
+  use: False
+fedsageplus:
+  a: 1.0
+  b: 1.0
+  c: 1.0
+  fedgen_epoch: 200
+  gen_hidden: 128
+  hide_portion: 0.5
+  loc_epoch: 1
+  num_pred: 5
+fedswa:
+  use: False
+finetune:
+  batch_or_epoch: epoch
+  before_eval: False
+  epoch_linear: 10
+  freeze_param: 
+  local_param: []
+  local_update_steps: 1
+  lr_linear: 0.005
+  optimizer:
+    lr: 0.1
+    type: SGD
+  scheduler:
+    type: 
+    warmup_ratio: 0.0
+  simple_tuning: False
+  weight_decay: 0.0
+flitplus:
+  factor_ema: 0.8
+  lambdavat: 0.5
+  tmpFed: 0.5
+  weightReg: 1.0
+gcflplus:
+  EPS_1: 0.05
+  EPS_2: 0.1
+  seq_length: 5
+  standardize: False
+grad:
+  grad_accum_count: 1
+  grad_clip: -1.0
+hpo:
+  fedex:
+    cutoff: 0.0
+    diff: False
+    eta0: -1.0
+    flatten_ss: True
+    gamma: 0.0
+    pi_lr: 0.01
+    psn: False
+    sched: auto
+    ss: 
+    use: False
+  fts:
+    M: 100
+    M_target: 200
+    allow_load_existing_info: True
+    diff: False
+    fed_bo_max_iter: 50
+    g_var: 1e-06
+    gp_opt_schedule: 1
+    local_bo_epochs: 50
+    local_bo_max_iter: 50
+    ls: 1.0
+    obs_noise: 1e-06
+    ss: 
+    target_clients: []
+    use: False
+    v_kernel: 1.0
+    var: 0.1
+  init_cand_num: 16
+  larger_better: False
+  metric: client_summarized_weighted_avg.val_loss
+  num_workers: 0
+  pbt:
+    max_stage: 5
+    perf_threshold: 0.1
+  pfedhpo:
+    discrete: False
+    ss: 
+    target_fl_total_round: 1000
+    train_anchor: False
+    train_fl: False
+    use: False
+  scheduler: rs
+  sha:
+    budgets: []
+    elim_rate: 3
+    iter: 0
+  ss: 
+  table:
+    eps: 0.1
+    idx: 0
+    num: 27
+  trial_index: 0
+  working_folder: hpo
+llm:
+  adapter:
+    args: [{'adapter_package': 'peft', 'adapter_method': 'lora', 'r': 8, 'lora_alpha': 32, 'lora_dropout': 0.1}]
+    mv_to_cpu: False
+    use: True
+  cache:
+    model: 
+  chat:
+    max_history_len: 10
+    max_len: 1000
+  deepspeed:
+    ds_config: 
+    use: False
+  offsite_tuning:
+    emu_align:
+      data:
+        root: data
+        splits: [0.8, 0.1, 0.1]
+        type: alpaca@llm
+      exit_after_align: False
+      restore_from: 
+      save_to: 
+      train:
+        batch_or_epoch: batch
+        kd_loss_weight: 0.9
+        lm_loss_weight: 0.1
+        local_update_steps: 10
+        optimizer:
+          lr: 0.01
+          type: SGD
+      use: False
+    emu_l: 1
+    emu_r: 10
+    eval_type: emu
+    kwargs: [{}]
+    strategy: drop_layer
+    use: False
+  retry_on_nan_loss: False
+  tok_len: 256
+lora:
+  ablation: 
+  initialshare: 
+  method: none
+  normalize: False
+  random_rotate: False
+  rescale: False
+  rolora: False
+  rotate: False
+  rotate_lambda: 1.5
+  rotate_reg: False
+  temp: 0.0
+  use_lora: False
+  warm_up: False
+  warm_up_lr: 0.01
+  warm_up_rounds: 100
+model:
+  contrast_temp: 1.0
+  contrast_topk: 100
+  downstream_tasks: []
+  dropout: 0.5
+  embed_size: 8
+  gamma: 0
+  graph_pooling: mean
+  hidden: 256
+  in_channels: 0
+  input_shape: ()
+  label_smoothing: 0.1
+  lambda_: 0.1
+  layer: 2
+  length_penalty: 2.0
+  max_answer_len: 30
+  max_length: 200
+  max_tree_depth: 3
+  min_length: 1
+  model_num_per_trainer: 1
+  model_type: google/bert_uncased_L-2_H-128_A-2
+  n_best_size: 20
+  no_repeat_ngram_size: 3
+  null_score_diff_threshold: 0.0
+  num_beams: 5
+  num_item: 0
+  num_labels: 1
+  num_of_trees: 10
+  num_user: 0
+  out_channels: 1
+  pretrain_tasks: []
+  stage: 
+  task: node
+  type: /root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm
+  use_bias: True
+  use_contrastive_loss: False
+nbafl:
+  use: False
+outdir: exp/FedAvg_/root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm_on_code_search_net@llm_lr0.02_lstep30/sub_exp_20261130234915
+personalization:
+  K: 5
+  beta: 1.0
+  epoch_feature: 1
+  epoch_linear: 2
+  local_param: []
+  local_update_steps: 30
+  lr: 0.02
+  lr_feature: 0.1
+  lr_linear: 0.1
+  regular_weight: 0.1
+  share_non_trainable_para: False
+  weight_decay: 0.0
+pmc:
+  arrival_q: []
+  method: pmc
+  microbatches: 2
+  precision: bf16
+  probability: estimated
+  server_lr: 0.0002
+  use_raw_gradient: False
+print_decimal_digits: 6
+quantization:
+  method: none
+  nbits: 8
+regularizer:
+  mu: 0.0
+  type: 
+seed: 4
+sgdmf:
+  use: False
+train:
+  batch_or_epoch: batch
+  data_para_dids: []
+  is_enable_half: True
+  local_update_steps: 30
+  optimizer:
+    lr: 0.02
+    type: SGD
+    weight_decay: 0.0
+  scheduler:
+    type: 
+    warmup_ratio: 0.0
+  vera:
+    lr_c: 0.01
+trainer:
+  disp_freq: 50
+  local_entropy:
+    alpha: 0.75
+    eps: 0.0001
+    gamma: 0.03
+    inc_factor: 1.0
+  sam:
+    adaptive: False
+    eta: 0.0
+    rho: 1.0
+  type: llmtrainer
+  val_freq: 100000000
+use_gpu: True
+verbose: 1
+vertical:
+  use: False
+wandb:
+  use: False
+2026-11-30 23:54:23,369 (utils:167) INFO: The device information file is not provided
+2026-11-30 23:54:23,375 (model_builder:137) WARNING: The input shape is None. Please specify the `data.input_shape`(a tuple) or give the representative data to `get_model` if necessary
+2026-11-30 23:56:29,642 (fed_runner:178) INFO: Server has been set up ... 
+2026-11-30 23:57:00,626 (fed_runner:228) INFO: Client 1 has been set up ... 
+2026-11-30 23:57:32,467 (fed_runner:228) INFO: Client 2 has been set up ... 
+2026-11-30 23:58:03,192 (fed_runner:228) INFO: Client 3 has been set up ... 
+2026-11-30 23:58:35,574 (fed_runner:228) INFO: Client 4 has been set up ... 
+2026-11-30 23:59:08,017 (fed_runner:228) INFO: Client 5 has been set up ... 
+2026-11-30 23:59:40,520 (fed_runner:228) INFO: Client 6 has been set up ... 
+2026-11-30 23:59:40,523 (trainer:343) INFO: Model meta-info: <class 'federatedscope.llm.model.adapter_builder.AdapterModel'>.
+2026-11-30 23:59:40,558 (trainer:351) INFO: Num of original para names: 128.
+2026-11-30 23:59:40,558 (trainer:352) INFO: Num of original trainable para names: 419.
+2026-11-30 23:59:40,559 (trainer:354) INFO: Num of preserved para names in local update: 128. 
+Preserved para names in local update: {'base_model.model.model.layers.3.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.16.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.8.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.13.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.7.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.14.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.10.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.5.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.27.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.5.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.28.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.4.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.7.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.26.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.8.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.22.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.9.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.8.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.22.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.30.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.21.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.11.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.21.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.17.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.15.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.23.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.9.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.1.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.17.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.15.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.12.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.4.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.29.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.22.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.10.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.31.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.16.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.11.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.13.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.10.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.11.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.18.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.20.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.18.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.24.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.31.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.3.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.9.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.1.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.7.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.25.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.17.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.12.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.24.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.1.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.29.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.12.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.20.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.27.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.28.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.23.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.23.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.16.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.31.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.4.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.2.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.30.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.23.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.8.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.30.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.14.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.2.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.13.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.16.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.5.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.6.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.13.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.4.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.18.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.25.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.24.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.20.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.17.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.30.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.19.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.26.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.27.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.7.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.15.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.26.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.22.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.31.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.5.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.12.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.19.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.25.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.2.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.21.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.29.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.27.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.28.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.28.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.2.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.18.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.15.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.14.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.6.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.10.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.14.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.20.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.26.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.3.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.19.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.1.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.21.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.6.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.9.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.24.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.6.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.11.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.29.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.19.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.3.self_attn.v_proj.lora_B.default.weight'}.
+2026-11-30 23:59:40,560 (trainer:358) INFO: Num of filtered para names in local update: 0. 
+Filtered para names in local update: set().
+2026-11-30 23:59:40,560 (trainer:363) INFO: After register default hooks,
+	the hooks_in_train is:
+	{
+	  "on_fit_start": [
+	    "_hook_on_fit_start_numerical_precision",
+	    "_hook_on_data_parallel_init",
+	    "_hook_on_fit_start_init",
+	    "_hook_on_fit_start_calculate_model_size"
+	  ],
+	  "on_epoch_start": [
+	    "_hook_on_epoch_start"
+	  ],
+	  "on_batch_start": [
+	    "_hook_on_batch_start_init"
+	  ],
+	  "on_batch_forward": [
+	    "_hook_on_batch_forward",
+	    "_hook_on_batch_forward_regularizer",
+	    "_hook_on_batch_forward_flop_count"
+	  ],
+	  "on_batch_backward": [
+	    "_hook_on_batch_backward"
+	  ],
+	  "on_batch_end": [
+	    "_hook_on_batch_end"
+	  ],
+	  "on_fit_end": [
+	    "_hook_on_fit_end"
+	  ]
+	};
+	the hooks_in_eval is:
+            t{
+	  "on_fit_start": [
+	    "_hook_on_fit_start_numerical_precision",
+	    "_hook_on_data_parallel_init",
+	    "_hook_on_fit_start_init"
+	  ],
+	  "on_epoch_start": [
+	    "_hook_on_epoch_start"
+	  ],
+	  "on_batch_start": [
+	    "_hook_on_batch_start_init"
+	  ],
+	  "on_batch_forward": [
+	    "_hook_on_batch_forward"
+	  ],
+	  "on_batch_end": [
+	    "_hook_on_batch_end"
+	  ],
+	  "on_fit_end": [
+	    "_hook_on_fit_end"
+	  ]
+	}
+2026-12-01 00:00:12,159 (server:1063) INFO: ----------- Starting training (Round #0) -------------
+2026-12-01 00:00:12,732 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 00:00:12,733 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 00:00:12,733 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 00:00:13,836 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:15,178 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:15,692 (client:495) INFO: {'Role': 'Client #5', 'Round': 0, 'Results_raw': {'train_loss': 35.148865, 'train_total': 28, 'train_avg_loss': 1.255317}}
+2026-12-01 00:00:15,782 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 00:00:15,783 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 00:00:15,783 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 00:00:17,363 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:18,689 (client:495) INFO: {'Role': 'Client #6', 'Round': 0, 'Results_raw': {'train_loss': 74.314994, 'train_total': 29, 'train_avg_loss': 2.562586}}
+2026-12-01 00:00:18,781 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:18,782 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 00:00:18,782 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 00:00:18,782 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 00:00:20,604 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:21,561 (client:495) INFO: {'Role': 'Client #4', 'Round': 0, 'Results_raw': {'train_loss': 168.358687, 'train_total': 28, 'train_avg_loss': 6.01281}}
+2026-12-01 00:00:21,650 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 00:00:21,650 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 00:00:21,650 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 00:00:23,516 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:24,393 (client:495) INFO: {'Role': 'Client #1', 'Round': 0, 'Results_raw': {'train_loss': 206.585726, 'train_total': 29, 'train_avg_loss': 7.123646}}
+2026-12-01 00:00:24,484 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 00:00:24,484 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 00:00:24,484 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 00:00:26,883 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:27,375 (client:495) INFO: {'Role': 'Client #2', 'Round': 0, 'Results_raw': {'train_loss': 33.505759, 'train_total': 29, 'train_avg_loss': 1.155371}}
+2026-12-01 00:00:27,461 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 00:00:27,461 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 00:00:27,461 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 00:00:29,262 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:30,228 (client:495) INFO: {'Role': 'Client #3', 'Round': 0, 'Results_raw': {'train_loss': 35.072608, 'train_total': 29, 'train_avg_loss': 1.2094}}
+2026-12-01 00:00:30,307 (server:527) INFO: ----------- Starting a new training round (Round #1) -------------
+2026-12-01 00:00:33,201 (client:495) INFO: {'Role': 'Client #5', 'Round': 1, 'Results_raw': {'train_loss': 246.12246, 'train_total': 30, 'train_avg_loss': 8.204082}}
+2026-12-01 00:00:36,132 (client:495) INFO: {'Role': 'Client #4', 'Round': 1, 'Results_raw': {'train_loss': 253.052048, 'train_total': 30, 'train_avg_loss': 8.435068}}
+2026-12-01 00:00:39,387 (client:495) INFO: {'Role': 'Client #6', 'Round': 1, 'Results_raw': {'train_loss': 250.410329, 'train_total': 30, 'train_avg_loss': 8.347011}}
+2026-12-01 00:00:41,488 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:41,960 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:42,321 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:42,450 (client:495) INFO: {'Role': 'Client #1', 'Round': 1, 'Results_raw': {'train_loss': 220.664954, 'train_total': 27, 'train_avg_loss': 8.172776}}
+2026-12-01 00:00:44,541 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:45,671 (client:495) INFO: {'Role': 'Client #3', 'Round': 1, 'Results_raw': {'train_loss': 227.301577, 'train_total': 29, 'train_avg_loss': 7.837985}}
+2026-12-01 00:00:48,868 (client:495) INFO: {'Role': 'Client #2', 'Round': 1, 'Results_raw': {'train_loss': 250.131444, 'train_total': 30, 'train_avg_loss': 8.337715}}
+2026-12-01 00:00:48,944 (server:527) INFO: ----------- Starting a new training round (Round #2) -------------
+2026-12-01 00:00:52,158 (client:495) INFO: {'Role': 'Client #6', 'Round': 2, 'Results_raw': {'train_loss': 232.206811, 'train_total': 30, 'train_avg_loss': 7.740227}}
+2026-12-01 00:00:52,769 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:55,296 (client:495) INFO: {'Role': 'Client #4', 'Round': 2, 'Results_raw': {'train_loss': 244.15098, 'train_total': 29, 'train_avg_loss': 8.418999}}
+2026-12-01 00:00:56,101 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:57,183 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:57,227 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:00:58,285 (client:495) INFO: {'Role': 'Client #3', 'Round': 2, 'Results_raw': {'train_loss': 224.43549, 'train_total': 27, 'train_avg_loss': 8.312426}}
+2026-12-01 00:01:01,493 (client:495) INFO: {'Role': 'Client #5', 'Round': 2, 'Results_raw': {'train_loss': 249.220291, 'train_total': 30, 'train_avg_loss': 8.307343}}
+2026-12-01 00:01:03,763 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:04,655 (client:495) INFO: {'Role': 'Client #1', 'Round': 2, 'Results_raw': {'train_loss': 240.412325, 'train_total': 29, 'train_avg_loss': 8.29008}}
+2026-12-01 00:01:05,819 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:07,809 (client:495) INFO: {'Role': 'Client #2', 'Round': 2, 'Results_raw': {'train_loss': 236.690204, 'train_total': 29, 'train_avg_loss': 8.161731}}
+2026-12-01 00:01:07,883 (server:527) INFO: ----------- Starting a new training round (Round #3) -------------
+2026-12-01 00:01:11,094 (client:495) INFO: {'Role': 'Client #6', 'Round': 3, 'Results_raw': {'train_loss': 220.49228, 'train_total': 30, 'train_avg_loss': 7.349743}}
+2026-12-01 00:01:11,707 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:14,243 (client:495) INFO: {'Role': 'Client #2', 'Round': 3, 'Results_raw': {'train_loss': 228.357223, 'train_total': 29, 'train_avg_loss': 7.874387}}
+2026-12-01 00:01:16,646 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:17,422 (client:495) INFO: {'Role': 'Client #1', 'Round': 3, 'Results_raw': {'train_loss': 225.991414, 'train_total': 29, 'train_avg_loss': 7.792807}}
+2026-12-01 00:01:17,910 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:20,639 (client:495) INFO: {'Role': 'Client #4', 'Round': 3, 'Results_raw': {'train_loss': 238.167066, 'train_total': 29, 'train_avg_loss': 8.212657}}
+2026-12-01 00:01:24,013 (client:495) INFO: {'Role': 'Client #5', 'Round': 3, 'Results_raw': {'train_loss': 244.488477, 'train_total': 30, 'train_avg_loss': 8.149616}}
+2026-12-01 00:01:26,405 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:27,310 (client:495) INFO: {'Role': 'Client #3', 'Round': 3, 'Results_raw': {'train_loss': 237.991584, 'train_total': 29, 'train_avg_loss': 8.206606}}
+2026-12-01 00:01:27,396 (server:527) INFO: ----------- Starting a new training round (Round #4) -------------
+2026-12-01 00:01:30,073 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:30,631 (client:495) INFO: {'Role': 'Client #4', 'Round': 4, 'Results_raw': {'train_loss': 233.78856, 'train_total': 29, 'train_avg_loss': 8.061674}}
+2026-12-01 00:01:31,927 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:33,736 (client:495) INFO: {'Role': 'Client #1', 'Round': 4, 'Results_raw': {'train_loss': 228.406643, 'train_total': 29, 'train_avg_loss': 7.876091}}
+2026-12-01 00:01:36,940 (client:495) INFO: {'Role': 'Client #5', 'Round': 4, 'Results_raw': {'train_loss': 247.158292, 'train_total': 30, 'train_avg_loss': 8.23861}}
+2026-12-01 00:01:39,183 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:40,048 (client:495) INFO: {'Role': 'Client #3', 'Round': 4, 'Results_raw': {'train_loss': 231.743926, 'train_total': 29, 'train_avg_loss': 7.99117}}
+2026-12-01 00:01:43,275 (client:495) INFO: {'Role': 'Client #2', 'Round': 4, 'Results_raw': {'train_loss': 230.752469, 'train_total': 30, 'train_avg_loss': 7.691749}}
+2026-12-01 00:01:45,024 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:45,889 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:46,330 (client:495) INFO: {'Role': 'Client #6', 'Round': 4, 'Results_raw': {'train_loss': 201.430367, 'train_total': 28, 'train_avg_loss': 7.193942}}
+2026-12-01 00:01:46,402 (server:527) INFO: ----------- Starting a new training round (Round #5) -------------
+2026-12-01 00:01:49,546 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:01:49,676 (client:495) INFO: {'Role': 'Client #4', 'Round': 5, 'Results_raw': {'train_loss': 234.6273, 'train_total': 29, 'train_avg_loss': 8.090597}}
+2026-12-01 00:01:53,129 (client:495) INFO: {'Role': 'Client #6', 'Round': 5, 'Results_raw': {'train_loss': 212.850232, 'train_total': 30, 'train_avg_loss': 7.095008}}
+2026-12-01 00:01:56,485 (client:495) INFO: {'Role': 'Client #2', 'Round': 5, 'Results_raw': {'train_loss': 225.393278, 'train_total': 30, 'train_avg_loss': 7.513109}}
+2026-12-01 00:01:59,894 (client:495) INFO: {'Role': 'Client #5', 'Round': 5, 'Results_raw': {'train_loss': 245.342389, 'train_total': 30, 'train_avg_loss': 8.17808}}
+2026-12-01 00:02:00,564 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:01,490 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:03,103 (client:495) INFO: {'Role': 'Client #3', 'Round': 5, 'Results_raw': {'train_loss': 228.009418, 'train_total': 28, 'train_avg_loss': 8.143194}}
+2026-12-01 00:02:06,132 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:06,265 (client:495) INFO: {'Role': 'Client #1', 'Round': 5, 'Results_raw': {'train_loss': 227.840344, 'train_total': 29, 'train_avg_loss': 7.856564}}
+2026-12-01 00:02:06,345 (server:527) INFO: ----------- Starting a new training round (Round #6) -------------
+2026-12-01 00:02:09,552 (client:495) INFO: {'Role': 'Client #6', 'Round': 6, 'Results_raw': {'train_loss': 228.485659, 'train_total': 30, 'train_avg_loss': 7.616189}}
+2026-12-01 00:02:11,008 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:12,736 (client:495) INFO: {'Role': 'Client #5', 'Round': 6, 'Results_raw': {'train_loss': 231.863301, 'train_total': 29, 'train_avg_loss': 7.995286}}
+2026-12-01 00:02:16,020 (client:495) INFO: {'Role': 'Client #4', 'Round': 6, 'Results_raw': {'train_loss': 246.622432, 'train_total': 30, 'train_avg_loss': 8.220748}}
+2026-12-01 00:02:18,259 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:18,619 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:19,166 (client:495) INFO: {'Role': 'Client #3', 'Round': 6, 'Results_raw': {'train_loss': 221.56364, 'train_total': 28, 'train_avg_loss': 7.912987}}
+2026-12-01 00:02:22,466 (client:495) INFO: {'Role': 'Client #2', 'Round': 6, 'Results_raw': {'train_loss': 236.362254, 'train_total': 30, 'train_avg_loss': 7.878742}}
+2026-12-01 00:02:25,694 (client:495) INFO: {'Role': 'Client #1', 'Round': 6, 'Results_raw': {'train_loss': 232.821129, 'train_total': 30, 'train_avg_loss': 7.760704}}
+2026-12-01 00:02:25,770 (server:527) INFO: ----------- Starting a new training round (Round #7) -------------
+2026-12-01 00:02:26,176 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:27,172 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:28,883 (client:495) INFO: {'Role': 'Client #5', 'Round': 7, 'Results_raw': {'train_loss': 219.612578, 'train_total': 28, 'train_avg_loss': 7.843306}}
+2026-12-01 00:02:29,906 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:32,022 (client:495) INFO: {'Role': 'Client #2', 'Round': 7, 'Results_raw': {'train_loss': 220.454199, 'train_total': 29, 'train_avg_loss': 7.601869}}
+2026-12-01 00:02:32,732 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:35,275 (client:495) INFO: {'Role': 'Client #3', 'Round': 7, 'Results_raw': {'train_loss': 227.479389, 'train_total': 29, 'train_avg_loss': 7.844117}}
+2026-12-01 00:02:36,296 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:38,424 (client:495) INFO: {'Role': 'Client #4', 'Round': 7, 'Results_raw': {'train_loss': 237.433125, 'train_total': 29, 'train_avg_loss': 8.187349}}
+2026-12-01 00:02:41,735 (client:495) INFO: {'Role': 'Client #6', 'Round': 7, 'Results_raw': {'train_loss': 214.146016, 'train_total': 30, 'train_avg_loss': 7.138201}}
+2026-12-01 00:02:44,655 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:44,889 (client:495) INFO: {'Role': 'Client #1', 'Round': 7, 'Results_raw': {'train_loss': 220.967638, 'train_total': 29, 'train_avg_loss': 7.619574}}
+2026-12-01 00:02:44,965 (server:527) INFO: ----------- Starting a new training round (Round #8) -------------
+2026-12-01 00:02:48,157 (client:495) INFO: {'Role': 'Client #4', 'Round': 8, 'Results_raw': {'train_loss': 232.505343, 'train_total': 30, 'train_avg_loss': 7.750178}}
+2026-12-01 00:02:51,360 (client:495) INFO: {'Role': 'Client #5', 'Round': 8, 'Results_raw': {'train_loss': 229.457796, 'train_total': 30, 'train_avg_loss': 7.648593}}
+2026-12-01 00:02:54,597 (client:495) INFO: {'Role': 'Client #6', 'Round': 8, 'Results_raw': {'train_loss': 224.962929, 'train_total': 30, 'train_avg_loss': 7.498764}}
+2026-12-01 00:02:54,992 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:56,724 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:02:57,696 (client:495) INFO: {'Role': 'Client #3', 'Round': 8, 'Results_raw': {'train_loss': 219.340887, 'train_total': 28, 'train_avg_loss': 7.833603}}
+2026-12-01 00:03:00,968 (client:495) INFO: {'Role': 'Client #1', 'Round': 8, 'Results_raw': {'train_loss': 228.207167, 'train_total': 30, 'train_avg_loss': 7.606906}}
+2026-12-01 00:03:04,221 (client:495) INFO: {'Role': 'Client #2', 'Round': 8, 'Results_raw': {'train_loss': 226.821628, 'train_total': 30, 'train_avg_loss': 7.560721}}
+2026-12-01 00:03:04,297 (server:527) INFO: ----------- Starting a new training round (Round #9) -------------
+2026-12-01 00:03:07,485 (client:495) INFO: {'Role': 'Client #1', 'Round': 9, 'Results_raw': {'train_loss': 231.156542, 'train_total': 30, 'train_avg_loss': 7.705218}}
+2026-12-01 00:03:10,688 (client:495) INFO: {'Role': 'Client #2', 'Round': 9, 'Results_raw': {'train_loss': 222.465239, 'train_total': 30, 'train_avg_loss': 7.415508}}
+2026-12-01 00:03:13,919 (client:495) INFO: {'Role': 'Client #5', 'Round': 9, 'Results_raw': {'train_loss': 244.42597, 'train_total': 30, 'train_avg_loss': 8.147532}}
+2026-12-01 00:03:17,108 (client:495) INFO: {'Role': 'Client #6', 'Round': 9, 'Results_raw': {'train_loss': 214.64803, 'train_total': 30, 'train_avg_loss': 7.154934}}
+2026-12-01 00:03:20,403 (client:495) INFO: {'Role': 'Client #3', 'Round': 9, 'Results_raw': {'train_loss': 258.382341, 'train_total': 30, 'train_avg_loss': 8.612745}}
+2026-12-01 00:03:21,421 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:23,541 (client:495) INFO: {'Role': 'Client #4', 'Round': 9, 'Results_raw': {'train_loss': 238.228016, 'train_total': 29, 'train_avg_loss': 8.214759}}
+2026-12-01 00:03:23,617 (server:527) INFO: ----------- Starting a new training round (Round #10) -------------
+2026-12-01 00:03:23,811 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:24,165 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:26,715 (client:495) INFO: {'Role': 'Client #5', 'Round': 10, 'Results_raw': {'train_loss': 219.781566, 'train_total': 28, 'train_avg_loss': 7.849342}}
+2026-12-01 00:03:27,317 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:29,838 (client:495) INFO: {'Role': 'Client #4', 'Round': 10, 'Results_raw': {'train_loss': 227.882989, 'train_total': 29, 'train_avg_loss': 7.858034}}
+2026-12-01 00:03:31,066 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:32,984 (client:495) INFO: {'Role': 'Client #1', 'Round': 10, 'Results_raw': {'train_loss': 223.738913, 'train_total': 29, 'train_avg_loss': 7.715135}}
+2026-12-01 00:03:33,801 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:36,313 (client:495) INFO: {'Role': 'Client #6', 'Round': 10, 'Results_raw': {'train_loss': 208.023654, 'train_total': 29, 'train_avg_loss': 7.173229}}
+2026-12-01 00:03:37,150 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:38,523 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:38,567 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:39,283 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:39,418 (client:495) INFO: {'Role': 'Client #3', 'Round': 10, 'Results_raw': {'train_loss': 209.833469, 'train_total': 26, 'train_avg_loss': 8.070518}}
+2026-12-01 00:03:39,949 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:40,979 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:42,659 (client:495) INFO: {'Role': 'Client #2', 'Round': 10, 'Results_raw': {'train_loss': 216.458117, 'train_total': 28, 'train_avg_loss': 7.730647}}
+2026-12-01 00:03:42,744 (server:527) INFO: ----------- Starting a new training round (Round #11) -------------
+2026-12-01 00:03:43,601 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:44,888 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:45,171 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:46,008 (client:495) INFO: {'Role': 'Client #5', 'Round': 11, 'Results_raw': {'train_loss': 211.467083, 'train_total': 27, 'train_avg_loss': 7.832114}}
+2026-12-01 00:03:46,661 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:46,933 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:49,393 (client:495) INFO: {'Role': 'Client #3', 'Round': 11, 'Results_raw': {'train_loss': 225.59637, 'train_total': 28, 'train_avg_loss': 8.057013}}
+2026-12-01 00:03:51,225 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:52,811 (client:495) INFO: {'Role': 'Client #1', 'Round': 11, 'Results_raw': {'train_loss': 226.676999, 'train_total': 29, 'train_avg_loss': 7.816448}}
+2026-12-01 00:03:55,621 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:03:56,219 (client:495) INFO: {'Role': 'Client #4', 'Round': 11, 'Results_raw': {'train_loss': 228.83985, 'train_total': 29, 'train_avg_loss': 7.891029}}
+2026-12-01 00:03:59,790 (client:495) INFO: {'Role': 'Client #6', 'Round': 11, 'Results_raw': {'train_loss': 222.469865, 'train_total': 30, 'train_avg_loss': 7.415662}}
+2026-12-01 00:04:03,334 (client:495) INFO: {'Role': 'Client #2', 'Round': 11, 'Results_raw': {'train_loss': 229.095429, 'train_total': 30, 'train_avg_loss': 7.636514}}
+2026-12-01 00:04:03,416 (server:527) INFO: ----------- Starting a new training round (Round #12) -------------
+2026-12-01 00:04:03,510 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:03,558 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:04,382 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:06,651 (client:495) INFO: {'Role': 'Client #1', 'Round': 12, 'Results_raw': {'train_loss': 196.899846, 'train_total': 27, 'train_avg_loss': 7.292587}}
+2026-12-01 00:04:10,100 (client:495) INFO: {'Role': 'Client #2', 'Round': 12, 'Results_raw': {'train_loss': 220.590578, 'train_total': 30, 'train_avg_loss': 7.353019}}
+2026-12-01 00:04:10,409 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:13,479 (client:495) INFO: {'Role': 'Client #5', 'Round': 12, 'Results_raw': {'train_loss': 220.598071, 'train_total': 29, 'train_avg_loss': 7.60683}}
+2026-12-01 00:04:16,875 (client:495) INFO: {'Role': 'Client #6', 'Round': 12, 'Results_raw': {'train_loss': 198.292447, 'train_total': 30, 'train_avg_loss': 6.609748}}
+2026-12-01 00:04:17,700 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:20,076 (client:495) INFO: {'Role': 'Client #4', 'Round': 12, 'Results_raw': {'train_loss': 215.909814, 'train_total': 29, 'train_avg_loss': 7.445166}}
+2026-12-01 00:04:21,042 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:23,299 (client:495) INFO: {'Role': 'Client #3', 'Round': 12, 'Results_raw': {'train_loss': 217.244594, 'train_total': 29, 'train_avg_loss': 7.491193}}
+2026-12-01 00:04:23,375 (server:527) INFO: ----------- Starting a new training round (Round #13) -------------
+2026-12-01 00:04:26,637 (client:495) INFO: {'Role': 'Client #4', 'Round': 13, 'Results_raw': {'train_loss': 227.541067, 'train_total': 30, 'train_avg_loss': 7.584702}}
+2026-12-01 00:04:29,932 (client:495) INFO: {'Role': 'Client #6', 'Round': 13, 'Results_raw': {'train_loss': 201.497845, 'train_total': 30, 'train_avg_loss': 6.716595}}
+2026-12-01 00:04:33,187 (client:495) INFO: {'Role': 'Client #2', 'Round': 13, 'Results_raw': {'train_loss': 216.148348, 'train_total': 30, 'train_avg_loss': 7.204945}}
+2026-12-01 00:04:34,368 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:36,410 (client:495) INFO: {'Role': 'Client #5', 'Round': 13, 'Results_raw': {'train_loss': 217.484424, 'train_total': 29, 'train_avg_loss': 7.499463}}
+2026-12-01 00:04:39,616 (client:495) INFO: {'Role': 'Client #3', 'Round': 13, 'Results_raw': {'train_loss': 222.36661, 'train_total': 30, 'train_avg_loss': 7.41222}}
+2026-12-01 00:04:40,230 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:42,778 (client:495) INFO: {'Role': 'Client #1', 'Round': 13, 'Results_raw': {'train_loss': 213.171958, 'train_total': 29, 'train_avg_loss': 7.350757}}
+2026-12-01 00:04:42,854 (server:527) INFO: ----------- Starting a new training round (Round #14) -------------
+2026-12-01 00:04:46,056 (client:495) INFO: {'Role': 'Client #1', 'Round': 14, 'Results_raw': {'train_loss': 211.470354, 'train_total': 30, 'train_avg_loss': 7.049012}}
+2026-12-01 00:04:47,741 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:49,248 (client:495) INFO: {'Role': 'Client #5', 'Round': 14, 'Results_raw': {'train_loss': 216.630752, 'train_total': 29, 'train_avg_loss': 7.470026}}
+2026-12-01 00:04:52,460 (client:495) INFO: {'Role': 'Client #6', 'Round': 14, 'Results_raw': {'train_loss': 196.500291, 'train_total': 30, 'train_avg_loss': 6.55001}}
+2026-12-01 00:04:52,647 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:55,364 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:55,821 (client:495) INFO: {'Role': 'Client #4', 'Round': 14, 'Results_raw': {'train_loss': 205.28265, 'train_total': 28, 'train_avg_loss': 7.331523}}
+2026-12-01 00:04:58,280 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:04:58,993 (client:495) INFO: {'Role': 'Client #3', 'Round': 14, 'Results_raw': {'train_loss': 219.247258, 'train_total': 29, 'train_avg_loss': 7.56025}}
+2026-12-01 00:04:59,950 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:00,195 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:00,234 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:01,258 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:01,774 (client:495) INFO: {'Role': 'Client #2', 'Round': 14, 'Results_raw': {'train_loss': 185.9585, 'train_total': 26, 'train_avg_loss': 7.15225}}
+2026-12-01 00:05:01,836 (server:527) INFO: ----------- Starting a new training round (Round #15) -------------
+2026-12-01 00:05:03,987 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:04,833 (client:495) INFO: {'Role': 'Client #3', 'Round': 15, 'Results_raw': {'train_loss': 214.427789, 'train_total': 29, 'train_avg_loss': 7.394062}}
+2026-12-01 00:05:07,352 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:08,025 (client:495) INFO: {'Role': 'Client #2', 'Round': 15, 'Results_raw': {'train_loss': 190.609514, 'train_total': 29, 'train_avg_loss': 6.572742}}
+2026-12-01 00:05:11,253 (client:495) INFO: {'Role': 'Client #6', 'Round': 15, 'Results_raw': {'train_loss': 184.114655, 'train_total': 30, 'train_avg_loss': 6.137155}}
+2026-12-01 00:05:14,510 (client:495) INFO: {'Role': 'Client #4', 'Round': 15, 'Results_raw': {'train_loss': 217.890061, 'train_total': 30, 'train_avg_loss': 7.263002}}
+2026-12-01 00:05:17,725 (client:495) INFO: {'Role': 'Client #5', 'Round': 15, 'Results_raw': {'train_loss': 215.685699, 'train_total': 30, 'train_avg_loss': 7.189523}}
+2026-12-01 00:05:20,949 (client:495) INFO: {'Role': 'Client #1', 'Round': 15, 'Results_raw': {'train_loss': 212.679677, 'train_total': 30, 'train_avg_loss': 7.089323}}
+2026-12-01 00:05:21,025 (server:527) INFO: ----------- Starting a new training round (Round #16) -------------
+2026-12-01 00:05:24,227 (client:495) INFO: {'Role': 'Client #5', 'Round': 16, 'Results_raw': {'train_loss': 209.788171, 'train_total': 30, 'train_avg_loss': 6.992939}}
+2026-12-01 00:05:27,469 (client:495) INFO: {'Role': 'Client #2', 'Round': 16, 'Results_raw': {'train_loss': 215.449789, 'train_total': 30, 'train_avg_loss': 7.18166}}
+2026-12-01 00:05:28,602 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:29,302 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:30,581 (client:495) INFO: {'Role': 'Client #3', 'Round': 16, 'Results_raw': {'train_loss': 216.461286, 'train_total': 28, 'train_avg_loss': 7.73076}}
+2026-12-01 00:05:30,871 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:33,046 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:33,759 (client:495) INFO: {'Role': 'Client #4', 'Round': 16, 'Results_raw': {'train_loss': 199.721231, 'train_total': 28, 'train_avg_loss': 7.132901}}
+2026-12-01 00:05:34,255 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:36,916 (client:495) INFO: {'Role': 'Client #1', 'Round': 16, 'Results_raw': {'train_loss': 197.57184, 'train_total': 29, 'train_avg_loss': 6.812822}}
+2026-12-01 00:05:40,163 (client:495) INFO: {'Role': 'Client #6', 'Round': 16, 'Results_raw': {'train_loss': 189.508058, 'train_total': 30, 'train_avg_loss': 6.316935}}
+2026-12-01 00:05:40,240 (server:527) INFO: ----------- Starting a new training round (Round #17) -------------
+2026-12-01 00:05:43,441 (client:495) INFO: {'Role': 'Client #2', 'Round': 17, 'Results_raw': {'train_loss': 204.514031, 'train_total': 30, 'train_avg_loss': 6.817134}}
+2026-12-01 00:05:46,642 (client:495) INFO: {'Role': 'Client #4', 'Round': 17, 'Results_raw': {'train_loss': 209.130507, 'train_total': 30, 'train_avg_loss': 6.971017}}
+2026-12-01 00:05:47,485 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:50,010 (client:495) INFO: {'Role': 'Client #6', 'Round': 17, 'Results_raw': {'train_loss': 171.367619, 'train_total': 29, 'train_avg_loss': 5.909228}}
+2026-12-01 00:05:51,565 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:05:53,400 (client:495) INFO: {'Role': 'Client #3', 'Round': 17, 'Results_raw': {'train_loss': 205.526894, 'train_total': 29, 'train_avg_loss': 7.087134}}
+2026-12-01 00:05:56,876 (client:495) INFO: {'Role': 'Client #5', 'Round': 17, 'Results_raw': {'train_loss': 209.041631, 'train_total': 30, 'train_avg_loss': 6.968054}}
+2026-12-01 00:05:57,182 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:00,100 (client:495) INFO: {'Role': 'Client #1', 'Round': 17, 'Results_raw': {'train_loss': 188.704275, 'train_total': 29, 'train_avg_loss': 6.507044}}
+2026-12-01 00:06:00,166 (server:527) INFO: ----------- Starting a new training round (Round #18) -------------
+2026-12-01 00:06:00,570 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:03,347 (client:495) INFO: {'Role': 'Client #6', 'Round': 18, 'Results_raw': {'train_loss': 175.25147, 'train_total': 29, 'train_avg_loss': 6.043154}}
+2026-12-01 00:06:05,726 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:06,593 (client:495) INFO: {'Role': 'Client #4', 'Round': 18, 'Results_raw': {'train_loss': 204.591723, 'train_total': 29, 'train_avg_loss': 7.054887}}
+2026-12-01 00:06:07,652 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:09,794 (client:495) INFO: {'Role': 'Client #5', 'Round': 18, 'Results_raw': {'train_loss': 202.100576, 'train_total': 29, 'train_avg_loss': 6.968985}}
+2026-12-01 00:06:13,012 (client:495) INFO: {'Role': 'Client #3', 'Round': 18, 'Results_raw': {'train_loss': 213.734808, 'train_total': 30, 'train_avg_loss': 7.124494}}
+2026-12-01 00:06:14,583 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:16,172 (client:495) INFO: {'Role': 'Client #2', 'Round': 18, 'Results_raw': {'train_loss': 207.45263, 'train_total': 29, 'train_avg_loss': 7.153539}}
+2026-12-01 00:06:18,736 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:19,390 (client:495) INFO: {'Role': 'Client #1', 'Round': 18, 'Results_raw': {'train_loss': 190.300144, 'train_total': 29, 'train_avg_loss': 6.562074}}
+2026-12-01 00:06:19,469 (server:527) INFO: ----------- Starting a new training round (Round #19) -------------
+2026-12-01 00:06:22,719 (client:495) INFO: {'Role': 'Client #1', 'Round': 19, 'Results_raw': {'train_loss': 190.445295, 'train_total': 30, 'train_avg_loss': 6.348177}}
+2026-12-01 00:06:23,125 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:25,738 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:25,861 (client:495) INFO: {'Role': 'Client #2', 'Round': 19, 'Results_raw': {'train_loss': 198.321889, 'train_total': 28, 'train_avg_loss': 7.082925}}
+2026-12-01 00:06:29,050 (client:495) INFO: {'Role': 'Client #4', 'Round': 19, 'Results_raw': {'train_loss': 205.49269, 'train_total': 30, 'train_avg_loss': 6.849756}}
+2026-12-01 00:06:31,449 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:31,599 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:32,027 (client:495) INFO: {'Role': 'Client #3', 'Round': 19, 'Results_raw': {'train_loss': 190.800933, 'train_total': 28, 'train_avg_loss': 6.814319}}
+2026-12-01 00:06:33,098 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:34,987 (client:495) INFO: {'Role': 'Client #5', 'Round': 19, 'Results_raw': {'train_loss': 195.350645, 'train_total': 29, 'train_avg_loss': 6.736229}}
+2026-12-01 00:06:36,661 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:37,962 (client:495) INFO: {'Role': 'Client #6', 'Round': 19, 'Results_raw': {'train_loss': 179.29311, 'train_total': 29, 'train_avg_loss': 6.182521}}
+2026-12-01 00:06:38,040 (server:527) INFO: ----------- Starting a new training round (Round #20) -------------
+2026-12-01 00:06:41,096 (client:495) INFO: {'Role': 'Client #2', 'Round': 20, 'Results_raw': {'train_loss': 188.707736, 'train_total': 30, 'train_avg_loss': 6.290258}}
+2026-12-01 00:06:44,150 (client:495) INFO: {'Role': 'Client #1', 'Round': 20, 'Results_raw': {'train_loss': 194.617945, 'train_total': 30, 'train_avg_loss': 6.487265}}
+2026-12-01 00:06:46,521 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:46,666 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:46,708 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:47,028 (client:495) INFO: {'Role': 'Client #3', 'Round': 20, 'Results_raw': {'train_loss': 191.720599, 'train_total': 27, 'train_avg_loss': 7.100763}}
+2026-12-01 00:06:47,737 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:50,083 (client:495) INFO: {'Role': 'Client #6', 'Round': 20, 'Results_raw': {'train_loss': 166.958769, 'train_total': 29, 'train_avg_loss': 5.757199}}
+2026-12-01 00:06:53,109 (client:495) INFO: {'Role': 'Client #5', 'Round': 20, 'Results_raw': {'train_loss': 200.446224, 'train_total': 30, 'train_avg_loss': 6.681541}}
+2026-12-01 00:06:53,684 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:06:56,087 (client:495) INFO: {'Role': 'Client #4', 'Round': 20, 'Results_raw': {'train_loss': 190.458189, 'train_total': 29, 'train_avg_loss': 6.567524}}
+2026-12-01 00:06:56,165 (server:527) INFO: ----------- Starting a new training round (Round #21) -------------
+2026-12-01 00:07:00,824 (client:495) INFO: {'Role': 'Client #3', 'Round': 21, 'Results_raw': {'train_loss': 214.772601, 'train_total': 30, 'train_avg_loss': 7.159087}}
+2026-12-01 00:07:02,417 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:02,833 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:02,961 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:03,537 (client:495) INFO: {'Role': 'Client #4', 'Round': 21, 'Results_raw': {'train_loss': 181.536625, 'train_total': 27, 'train_avg_loss': 6.723579}}
+2026-12-01 00:07:06,404 (client:495) INFO: {'Role': 'Client #2', 'Round': 21, 'Results_raw': {'train_loss': 200.372066, 'train_total': 30, 'train_avg_loss': 6.679069}}
+2026-12-01 00:07:07,805 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:08,695 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:09,172 (client:495) INFO: {'Role': 'Client #6', 'Round': 21, 'Results_raw': {'train_loss': 178.741937, 'train_total': 28, 'train_avg_loss': 6.383641}}
+2026-12-01 00:07:11,474 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:11,959 (client:495) INFO: {'Role': 'Client #5', 'Round': 21, 'Results_raw': {'train_loss': 203.455203, 'train_total': 29, 'train_avg_loss': 7.015697}}
+2026-12-01 00:07:13,782 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:14,723 (client:495) INFO: {'Role': 'Client #1', 'Round': 21, 'Results_raw': {'train_loss': 185.720769, 'train_total': 29, 'train_avg_loss': 6.404164}}
+2026-12-01 00:07:14,787 (server:527) INFO: ----------- Starting a new training round (Round #22) -------------
+2026-12-01 00:07:17,704 (client:495) INFO: {'Role': 'Client #6', 'Round': 22, 'Results_raw': {'train_loss': 166.627879, 'train_total': 30, 'train_avg_loss': 5.554263}}
+2026-12-01 00:07:19,153 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:19,297 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:20,595 (client:495) INFO: {'Role': 'Client #1', 'Round': 22, 'Results_raw': {'train_loss': 175.211899, 'train_total': 28, 'train_avg_loss': 6.257568}}
+2026-12-01 00:07:23,663 (client:495) INFO: {'Role': 'Client #4', 'Round': 22, 'Results_raw': {'train_loss': 206.393984, 'train_total': 30, 'train_avg_loss': 6.879799}}
+2026-12-01 00:07:26,710 (client:495) INFO: {'Role': 'Client #2', 'Round': 22, 'Results_raw': {'train_loss': 198.998912, 'train_total': 30, 'train_avg_loss': 6.633297}}
+2026-12-01 00:07:27,011 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:27,054 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:29,723 (client:495) INFO: {'Role': 'Client #3', 'Round': 22, 'Results_raw': {'train_loss': 192.043906, 'train_total': 28, 'train_avg_loss': 6.858711}}
+2026-12-01 00:07:32,754 (client:495) INFO: {'Role': 'Client #5', 'Round': 22, 'Results_raw': {'train_loss': 193.885037, 'train_total': 30, 'train_avg_loss': 6.462835}}
+2026-12-01 00:07:32,831 (server:527) INFO: ----------- Starting a new training round (Round #23) -------------
+2026-12-01 00:07:35,701 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:35,823 (client:495) INFO: {'Role': 'Client #6', 'Round': 23, 'Results_raw': {'train_loss': 173.737698, 'train_total': 29, 'train_avg_loss': 5.990955}}
+2026-12-01 00:07:38,855 (client:495) INFO: {'Role': 'Client #2', 'Round': 23, 'Results_raw': {'train_loss': 193.913282, 'train_total': 30, 'train_avg_loss': 6.463776}}
+2026-12-01 00:07:41,919 (client:495) INFO: {'Role': 'Client #5', 'Round': 23, 'Results_raw': {'train_loss': 190.21881, 'train_total': 30, 'train_avg_loss': 6.340627}}
+2026-12-01 00:07:43,586 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:44,887 (client:495) INFO: {'Role': 'Client #3', 'Round': 23, 'Results_raw': {'train_loss': 201.186578, 'train_total': 29, 'train_avg_loss': 6.937468}}
+2026-12-01 00:07:48,010 (client:495) INFO: {'Role': 'Client #1', 'Round': 23, 'Results_raw': {'train_loss': 180.363687, 'train_total': 30, 'train_avg_loss': 6.012123}}
+2026-12-01 00:07:51,016 (client:495) INFO: {'Role': 'Client #4', 'Round': 23, 'Results_raw': {'train_loss': 200.636414, 'train_total': 30, 'train_avg_loss': 6.68788}}
+2026-12-01 00:07:51,095 (server:527) INFO: ----------- Starting a new training round (Round #24) -------------
+2026-12-01 00:07:54,269 (client:495) INFO: {'Role': 'Client #2', 'Round': 24, 'Results_raw': {'train_loss': 185.637426, 'train_total': 30, 'train_avg_loss': 6.187914}}
+2026-12-01 00:07:54,992 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:07:57,279 (client:495) INFO: {'Role': 'Client #3', 'Round': 24, 'Results_raw': {'train_loss': 192.211318, 'train_total': 29, 'train_avg_loss': 6.627976}}
+2026-12-01 00:08:00,331 (client:495) INFO: {'Role': 'Client #5', 'Round': 24, 'Results_raw': {'train_loss': 189.424712, 'train_total': 30, 'train_avg_loss': 6.314157}}
+2026-12-01 00:08:00,642 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:01,250 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:03,625 (client:495) INFO: {'Role': 'Client #4', 'Round': 24, 'Results_raw': {'train_loss': 182.09247, 'train_total': 28, 'train_avg_loss': 6.503303}}
+2026-12-01 00:08:07,166 (client:495) INFO: {'Role': 'Client #1', 'Round': 24, 'Results_raw': {'train_loss': 174.621127, 'train_total': 30, 'train_avg_loss': 5.820704}}
+2026-12-01 00:08:10,317 (client:495) INFO: {'Role': 'Client #6', 'Round': 24, 'Results_raw': {'train_loss': 166.127275, 'train_total': 30, 'train_avg_loss': 5.537576}}
+2026-12-01 00:08:10,394 (server:527) INFO: ----------- Starting a new training round (Round #25) -------------
+2026-12-01 00:08:13,379 (client:495) INFO: {'Role': 'Client #4', 'Round': 25, 'Results_raw': {'train_loss': 198.096995, 'train_total': 30, 'train_avg_loss': 6.603233}}
+2026-12-01 00:08:16,350 (client:495) INFO: {'Role': 'Client #6', 'Round': 25, 'Results_raw': {'train_loss': 158.466988, 'train_total': 30, 'train_avg_loss': 5.282233}}
+2026-12-01 00:08:19,547 (client:495) INFO: {'Role': 'Client #5', 'Round': 25, 'Results_raw': {'train_loss': 182.211456, 'train_total': 30, 'train_avg_loss': 6.073715}}
+2026-12-01 00:08:22,765 (client:495) INFO: {'Role': 'Client #2', 'Round': 25, 'Results_raw': {'train_loss': 193.860633, 'train_total': 30, 'train_avg_loss': 6.462021}}
+2026-12-01 00:08:26,026 (client:495) INFO: {'Role': 'Client #3', 'Round': 25, 'Results_raw': {'train_loss': 207.761533, 'train_total': 30, 'train_avg_loss': 6.925384}}
+2026-12-01 00:08:29,238 (client:495) INFO: {'Role': 'Client #1', 'Round': 25, 'Results_raw': {'train_loss': 182.377553, 'train_total': 30, 'train_avg_loss': 6.079252}}
+2026-12-01 00:08:29,325 (server:527) INFO: ----------- Starting a new training round (Round #26) -------------
+2026-12-01 00:08:31,403 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:32,480 (client:495) INFO: {'Role': 'Client #3', 'Round': 26, 'Results_raw': {'train_loss': 195.186674, 'train_total': 29, 'train_avg_loss': 6.730575}}
+2026-12-01 00:08:35,675 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:35,706 (client:495) INFO: {'Role': 'Client #4', 'Round': 26, 'Results_raw': {'train_loss': 187.727338, 'train_total': 29, 'train_avg_loss': 6.473356}}
+2026-12-01 00:08:36,728 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:38,847 (client:495) INFO: {'Role': 'Client #5', 'Round': 26, 'Results_raw': {'train_loss': 191.449621, 'train_total': 29, 'train_avg_loss': 6.601711}}
+2026-12-01 00:08:40,702 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:42,027 (client:495) INFO: {'Role': 'Client #2', 'Round': 26, 'Results_raw': {'train_loss': 177.699282, 'train_total': 29, 'train_avg_loss': 6.127561}}
+2026-12-01 00:08:43,498 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:44,148 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:45,061 (client:495) INFO: {'Role': 'Client #6', 'Round': 26, 'Results_raw': {'train_loss': 156.28868, 'train_total': 28, 'train_avg_loss': 5.581739}}
+2026-12-01 00:08:45,642 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:48,019 (client:495) INFO: {'Role': 'Client #1', 'Round': 26, 'Results_raw': {'train_loss': 160.430434, 'train_total': 29, 'train_avg_loss': 5.532084}}
+2026-12-01 00:08:48,096 (server:527) INFO: ----------- Starting a new training round (Round #27) -------------
+2026-12-01 00:08:50,264 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:51,074 (client:495) INFO: {'Role': 'Client #6', 'Round': 27, 'Results_raw': {'train_loss': 169.200193, 'train_total': 29, 'train_avg_loss': 5.834489}}
+2026-12-01 00:08:54,108 (client:495) INFO: {'Role': 'Client #1', 'Round': 27, 'Results_raw': {'train_loss': 169.337937, 'train_total': 30, 'train_avg_loss': 5.644598}}
+2026-12-01 00:08:57,174 (client:495) INFO: {'Role': 'Client #5', 'Round': 27, 'Results_raw': {'train_loss': 188.107704, 'train_total': 30, 'train_avg_loss': 6.270257}}
+2026-12-01 00:08:57,562 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:08:57,605 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:00,119 (client:495) INFO: {'Role': 'Client #3', 'Round': 27, 'Results_raw': {'train_loss': 186.209776, 'train_total': 28, 'train_avg_loss': 6.650349}}
+2026-12-01 00:09:03,282 (client:495) INFO: {'Role': 'Client #4', 'Round': 27, 'Results_raw': {'train_loss': 192.757522, 'train_total': 30, 'train_avg_loss': 6.425251}}
+2026-12-01 00:09:03,564 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:06,275 (client:495) INFO: {'Role': 'Client #2', 'Round': 27, 'Results_raw': {'train_loss': 181.267773, 'train_total': 29, 'train_avg_loss': 6.250613}}
+2026-12-01 00:09:06,351 (server:527) INFO: ----------- Starting a new training round (Round #28) -------------
+2026-12-01 00:09:06,738 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:07,865 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:09,261 (client:495) INFO: {'Role': 'Client #5', 'Round': 28, 'Results_raw': {'train_loss': 175.351934, 'train_total': 28, 'train_avg_loss': 6.262569}}
+2026-12-01 00:09:10,824 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:12,232 (client:495) INFO: {'Role': 'Client #6', 'Round': 28, 'Results_raw': {'train_loss': 144.1776, 'train_total': 29, 'train_avg_loss': 4.971641}}
+2026-12-01 00:09:13,107 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:15,197 (client:495) INFO: {'Role': 'Client #2', 'Round': 28, 'Results_raw': {'train_loss': 168.851943, 'train_total': 29, 'train_avg_loss': 5.822481}}
+2026-12-01 00:09:15,284 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:18,194 (client:495) INFO: {'Role': 'Client #3', 'Round': 28, 'Results_raw': {'train_loss': 194.828939, 'train_total': 29, 'train_avg_loss': 6.718239}}
+2026-12-01 00:09:19,761 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:21,164 (client:495) INFO: {'Role': 'Client #4', 'Round': 28, 'Results_raw': {'train_loss': 187.131129, 'train_total': 29, 'train_avg_loss': 6.452798}}
+2026-12-01 00:09:24,260 (client:495) INFO: {'Role': 'Client #1', 'Round': 28, 'Results_raw': {'train_loss': 159.951566, 'train_total': 30, 'train_avg_loss': 5.331719}}
+2026-12-01 00:09:24,337 (server:527) INFO: ----------- Starting a new training round (Round #29) -------------
+2026-12-01 00:09:24,430 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:27,310 (client:495) INFO: {'Role': 'Client #1', 'Round': 29, 'Results_raw': {'train_loss': 167.81509, 'train_total': 29, 'train_avg_loss': 5.786727}}
+2026-12-01 00:09:30,346 (client:495) INFO: {'Role': 'Client #6', 'Round': 29, 'Results_raw': {'train_loss': 159.215535, 'train_total': 30, 'train_avg_loss': 5.307185}}
+2026-12-01 00:09:31,310 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:32,346 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:33,259 (client:495) INFO: {'Role': 'Client #5', 'Round': 29, 'Results_raw': {'train_loss': 199.533087, 'train_total': 28, 'train_avg_loss': 7.126182}}
+2026-12-01 00:09:34,550 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:35,191 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:35,544 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:36,164 (client:495) INFO: {'Role': 'Client #3', 'Round': 29, 'Results_raw': {'train_loss': 174.486763, 'train_total': 27, 'train_avg_loss': 6.462473}}
+2026-12-01 00:09:39,220 (client:495) INFO: {'Role': 'Client #4', 'Round': 29, 'Results_raw': {'train_loss': 195.231923, 'train_total': 30, 'train_avg_loss': 6.507731}}
+2026-12-01 00:09:40,192 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:40,235 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:42,239 (client:495) INFO: {'Role': 'Client #2', 'Round': 29, 'Results_raw': {'train_loss': 172.664151, 'train_total': 28, 'train_avg_loss': 6.166577}}
+2026-12-01 00:09:42,316 (server:527) INFO: ----------- Starting a new training round (Round #30) -------------
+2026-12-01 00:09:43,198 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:43,732 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:45,231 (client:495) INFO: {'Role': 'Client #3', 'Round': 30, 'Results_raw': {'train_loss': 186.102225, 'train_total': 28, 'train_avg_loss': 6.646508}}
+2026-12-01 00:09:48,257 (client:495) INFO: {'Role': 'Client #6', 'Round': 30, 'Results_raw': {'train_loss': 167.297487, 'train_total': 30, 'train_avg_loss': 5.576583}}
+2026-12-01 00:09:51,263 (client:495) INFO: {'Role': 'Client #4', 'Round': 30, 'Results_raw': {'train_loss': 187.17174, 'train_total': 30, 'train_avg_loss': 6.239058}}
+2026-12-01 00:09:54,273 (client:495) INFO: {'Role': 'Client #1', 'Round': 30, 'Results_raw': {'train_loss': 181.903272, 'train_total': 30, 'train_avg_loss': 6.063442}}
+2026-12-01 00:09:55,282 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:09:57,310 (client:495) INFO: {'Role': 'Client #5', 'Round': 30, 'Results_raw': {'train_loss': 182.997453, 'train_total': 29, 'train_avg_loss': 6.310257}}
+2026-12-01 00:10:00,354 (client:495) INFO: {'Role': 'Client #2', 'Round': 30, 'Results_raw': {'train_loss': 179.983378, 'train_total': 30, 'train_avg_loss': 5.999446}}
+2026-12-01 00:10:00,431 (server:527) INFO: ----------- Starting a new training round (Round #31) -------------
+2026-12-01 00:10:01,484 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:03,482 (client:495) INFO: {'Role': 'Client #6', 'Round': 31, 'Results_raw': {'train_loss': 152.666399, 'train_total': 29, 'train_avg_loss': 5.264359}}
+2026-12-01 00:10:05,144 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:06,451 (client:495) INFO: {'Role': 'Client #3', 'Round': 31, 'Results_raw': {'train_loss': 185.794899, 'train_total': 29, 'train_avg_loss': 6.406721}}
+2026-12-01 00:10:08,823 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:09,432 (client:495) INFO: {'Role': 'Client #4', 'Round': 31, 'Results_raw': {'train_loss': 174.450648, 'train_total': 29, 'train_avg_loss': 6.01554}}
+2026-12-01 00:10:10,117 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:12,145 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:12,362 (client:495) INFO: {'Role': 'Client #5', 'Round': 31, 'Results_raw': {'train_loss': 164.889454, 'train_total': 28, 'train_avg_loss': 5.888909}}
+2026-12-01 00:10:15,447 (client:495) INFO: {'Role': 'Client #2', 'Round': 31, 'Results_raw': {'train_loss': 165.527684, 'train_total': 30, 'train_avg_loss': 5.517589}}
+2026-12-01 00:10:18,626 (client:495) INFO: {'Role': 'Client #1', 'Round': 31, 'Results_raw': {'train_loss': 185.817437, 'train_total': 30, 'train_avg_loss': 6.193915}}
+2026-12-01 00:10:18,703 (server:527) INFO: ----------- Starting a new training round (Round #32) -------------
+2026-12-01 00:10:21,891 (client:495) INFO: {'Role': 'Client #5', 'Round': 32, 'Results_raw': {'train_loss': 192.41548, 'train_total': 30, 'train_avg_loss': 6.413849}}
+2026-12-01 00:10:23,089 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:24,329 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:24,838 (client:495) INFO: {'Role': 'Client #4', 'Round': 32, 'Results_raw': {'train_loss': 182.447291, 'train_total': 28, 'train_avg_loss': 6.515975}}
+2026-12-01 00:10:26,740 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:27,840 (client:495) INFO: {'Role': 'Client #2', 'Round': 32, 'Results_raw': {'train_loss': 212.578801, 'train_total': 29, 'train_avg_loss': 7.330303}}
+2026-12-01 00:10:30,902 (client:495) INFO: {'Role': 'Client #6', 'Round': 32, 'Results_raw': {'train_loss': 162.631655, 'train_total': 30, 'train_avg_loss': 5.421055}}
+2026-12-01 00:10:33,669 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:34,007 (client:495) INFO: {'Role': 'Client #1', 'Round': 32, 'Results_raw': {'train_loss': 174.557797, 'train_total': 29, 'train_avg_loss': 6.019234}}
+2026-12-01 00:10:36,353 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:37,260 (client:495) INFO: {'Role': 'Client #3', 'Round': 32, 'Results_raw': {'train_loss': 187.13274, 'train_total': 29, 'train_avg_loss': 6.452853}}
+2026-12-01 00:10:37,345 (server:527) INFO: ----------- Starting a new training round (Round #33) -------------
+2026-12-01 00:10:40,589 (client:495) INFO: {'Role': 'Client #6', 'Round': 33, 'Results_raw': {'train_loss': 164.197436, 'train_total': 30, 'train_avg_loss': 5.473248}}
+2026-12-01 00:10:43,833 (client:495) INFO: {'Role': 'Client #2', 'Round': 33, 'Results_raw': {'train_loss': 187.315217, 'train_total': 30, 'train_avg_loss': 6.243841}}
+2026-12-01 00:10:47,056 (client:495) INFO: {'Role': 'Client #1', 'Round': 33, 'Results_raw': {'train_loss': 166.300194, 'train_total': 30, 'train_avg_loss': 5.54334}}
+2026-12-01 00:10:50,254 (client:495) INFO: {'Role': 'Client #4', 'Round': 33, 'Results_raw': {'train_loss': 200.970195, 'train_total': 30, 'train_avg_loss': 6.699006}}
+2026-12-01 00:10:51,837 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:53,352 (client:495) INFO: {'Role': 'Client #3', 'Round': 33, 'Results_raw': {'train_loss': 184.945257, 'train_total': 29, 'train_avg_loss': 6.377423}}
+2026-12-01 00:10:54,323 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:56,464 (client:495) INFO: {'Role': 'Client #5', 'Round': 33, 'Results_raw': {'train_loss': 184.24827, 'train_total': 29, 'train_avg_loss': 6.353389}}
+2026-12-01 00:10:56,541 (server:527) INFO: ----------- Starting a new training round (Round #34) -------------
+2026-12-01 00:10:58,414 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:58,558 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:10:59,557 (client:495) INFO: {'Role': 'Client #3', 'Round': 34, 'Results_raw': {'train_loss': 176.681647, 'train_total': 28, 'train_avg_loss': 6.310059}}
+2026-12-01 00:11:02,382 (client:495) INFO: {'Role': 'Client #6', 'Round': 34, 'Results_raw': {'train_loss': 150.463778, 'train_total': 30, 'train_avg_loss': 5.015459}}
+2026-12-01 00:11:05,220 (client:495) INFO: {'Role': 'Client #4', 'Round': 34, 'Results_raw': {'train_loss': 181.939649, 'train_total': 30, 'train_avg_loss': 6.064655}}
+2026-12-01 00:11:06,692 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:08,014 (client:495) INFO: {'Role': 'Client #1', 'Round': 34, 'Results_raw': {'train_loss': 156.771253, 'train_total': 29, 'train_avg_loss': 5.405905}}
+2026-12-01 00:11:09,393 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:10,835 (client:495) INFO: {'Role': 'Client #2', 'Round': 34, 'Results_raw': {'train_loss': 172.224863, 'train_total': 29, 'train_avg_loss': 5.938788}}
+2026-12-01 00:11:13,679 (client:495) INFO: {'Role': 'Client #5', 'Round': 34, 'Results_raw': {'train_loss': 171.78627, 'train_total': 30, 'train_avg_loss': 5.726209}}
+2026-12-01 00:11:13,755 (server:527) INFO: ----------- Starting a new training round (Round #35) -------------
+2026-12-01 00:11:16,734 (client:495) INFO: {'Role': 'Client #2', 'Round': 35, 'Results_raw': {'train_loss': 167.722497, 'train_total': 30, 'train_avg_loss': 5.59075}}
+2026-12-01 00:11:17,924 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:19,727 (client:495) INFO: {'Role': 'Client #3', 'Round': 35, 'Results_raw': {'train_loss': 166.313078, 'train_total': 29, 'train_avg_loss': 5.734934}}
+2026-12-01 00:11:22,749 (client:495) INFO: {'Role': 'Client #1', 'Round': 35, 'Results_raw': {'train_loss': 159.784304, 'train_total': 30, 'train_avg_loss': 5.326143}}
+2026-12-01 00:11:25,820 (client:495) INFO: {'Role': 'Client #4', 'Round': 35, 'Results_raw': {'train_loss': 185.752645, 'train_total': 30, 'train_avg_loss': 6.191755}}
+2026-12-01 00:11:27,489 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:28,807 (client:495) INFO: {'Role': 'Client #6', 'Round': 35, 'Results_raw': {'train_loss': 144.195462, 'train_total': 29, 'train_avg_loss': 4.972257}}
+2026-12-01 00:11:31,911 (client:495) INFO: {'Role': 'Client #5', 'Round': 35, 'Results_raw': {'train_loss': 167.11208, 'train_total': 30, 'train_avg_loss': 5.570403}}
+2026-12-01 00:11:31,988 (server:527) INFO: ----------- Starting a new training round (Round #36) -------------
+2026-12-01 00:11:33,869 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:35,017 (client:495) INFO: {'Role': 'Client #1', 'Round': 36, 'Results_raw': {'train_loss': 153.23988, 'train_total': 29, 'train_avg_loss': 5.284134}}
+2026-12-01 00:11:36,558 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:37,398 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:38,006 (client:495) INFO: {'Role': 'Client #5', 'Round': 36, 'Results_raw': {'train_loss': 158.642095, 'train_total': 28, 'train_avg_loss': 5.665789}}
+2026-12-01 00:11:38,775 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:40,984 (client:495) INFO: {'Role': 'Client #2', 'Round': 36, 'Results_raw': {'train_loss': 160.261118, 'train_total': 29, 'train_avg_loss': 5.526245}}
+2026-12-01 00:11:44,022 (client:495) INFO: {'Role': 'Client #6', 'Round': 36, 'Results_raw': {'train_loss': 137.772256, 'train_total': 30, 'train_avg_loss': 4.592409}}
+2026-12-01 00:11:44,401 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:46,539 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:46,954 (client:495) INFO: {'Role': 'Client #4', 'Round': 36, 'Results_raw': {'train_loss': 159.544381, 'train_total': 28, 'train_avg_loss': 5.698014}}
+2026-12-01 00:11:48,759 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:50,074 (client:495) INFO: {'Role': 'Client #3', 'Round': 36, 'Results_raw': {'train_loss': 177.290206, 'train_total': 29, 'train_avg_loss': 6.113455}}
+2026-12-01 00:11:50,152 (server:527) INFO: ----------- Starting a new training round (Round #37) -------------
+2026-12-01 00:11:53,226 (client:495) INFO: {'Role': 'Client #6', 'Round': 37, 'Results_raw': {'train_loss': 150.550431, 'train_total': 30, 'train_avg_loss': 5.018348}}
+2026-12-01 00:11:54,016 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:55,295 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:56,250 (client:495) INFO: {'Role': 'Client #3', 'Round': 37, 'Results_raw': {'train_loss': 162.786847, 'train_total': 28, 'train_avg_loss': 5.813816}}
+2026-12-01 00:11:58,118 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:11:59,223 (client:495) INFO: {'Role': 'Client #4', 'Round': 37, 'Results_raw': {'train_loss': 171.258895, 'train_total': 29, 'train_avg_loss': 5.905479}}
+2026-12-01 00:11:59,403 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:02,196 (client:495) INFO: {'Role': 'Client #1', 'Round': 37, 'Results_raw': {'train_loss': 158.843369, 'train_total': 29, 'train_avg_loss': 5.477358}}
+2026-12-01 00:12:05,126 (client:495) INFO: {'Role': 'Client #5', 'Round': 37, 'Results_raw': {'train_loss': 178.268037, 'train_total': 30, 'train_avg_loss': 5.942268}}
+2026-12-01 00:12:08,059 (client:495) INFO: {'Role': 'Client #2', 'Round': 37, 'Results_raw': {'train_loss': 168.92745, 'train_total': 30, 'train_avg_loss': 5.630915}}
+2026-12-01 00:12:08,123 (server:527) INFO: ----------- Starting a new training round (Round #38) -------------
+2026-12-01 00:12:11,048 (client:495) INFO: {'Role': 'Client #2', 'Round': 38, 'Results_raw': {'train_loss': 158.13942, 'train_total': 30, 'train_avg_loss': 5.271314}}
+2026-12-01 00:12:13,906 (client:495) INFO: {'Role': 'Client #1', 'Round': 38, 'Results_raw': {'train_loss': 158.831603, 'train_total': 30, 'train_avg_loss': 5.294387}}
+2026-12-01 00:12:16,957 (client:495) INFO: {'Role': 'Client #4', 'Round': 38, 'Results_raw': {'train_loss': 175.011829, 'train_total': 30, 'train_avg_loss': 5.833728}}
+2026-12-01 00:12:20,044 (client:495) INFO: {'Role': 'Client #6', 'Round': 38, 'Results_raw': {'train_loss': 149.905076, 'train_total': 30, 'train_avg_loss': 4.996836}}
+2026-12-01 00:12:23,087 (client:495) INFO: {'Role': 'Client #5', 'Round': 38, 'Results_raw': {'train_loss': 166.572559, 'train_total': 30, 'train_avg_loss': 5.552419}}
+2026-12-01 00:12:23,565 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:26,075 (client:495) INFO: {'Role': 'Client #3', 'Round': 38, 'Results_raw': {'train_loss': 166.894226, 'train_total': 29, 'train_avg_loss': 5.754973}}
+2026-12-01 00:12:26,152 (server:527) INFO: ----------- Starting a new training round (Round #39) -------------
+2026-12-01 00:12:26,733 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:29,158 (client:495) INFO: {'Role': 'Client #4', 'Round': 39, 'Results_raw': {'train_loss': 174.143713, 'train_total': 29, 'train_avg_loss': 6.004956}}
+2026-12-01 00:12:31,120 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:31,584 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:32,274 (client:495) INFO: {'Role': 'Client #3', 'Round': 39, 'Results_raw': {'train_loss': 158.897756, 'train_total': 28, 'train_avg_loss': 5.67492}}
+2026-12-01 00:12:35,771 (client:495) INFO: {'Role': 'Client #5', 'Round': 39, 'Results_raw': {'train_loss': 172.582121, 'train_total': 30, 'train_avg_loss': 5.752737}}
+2026-12-01 00:12:39,218 (client:495) INFO: {'Role': 'Client #1', 'Round': 39, 'Results_raw': {'train_loss': 148.521666, 'train_total': 30, 'train_avg_loss': 4.950722}}
+2026-12-01 00:12:42,706 (client:495) INFO: {'Role': 'Client #6', 'Round': 39, 'Results_raw': {'train_loss': 133.864502, 'train_total': 30, 'train_avg_loss': 4.46215}}
+2026-12-01 00:12:46,033 (client:495) INFO: {'Role': 'Client #2', 'Round': 39, 'Results_raw': {'train_loss': 171.340906, 'train_total': 30, 'train_avg_loss': 5.711364}}
+2026-12-01 00:12:46,119 (server:527) INFO: ----------- Starting a new training round (Round #40) -------------
+2026-12-01 00:12:46,669 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:48,392 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:49,250 (client:495) INFO: {'Role': 'Client #1', 'Round': 40, 'Results_raw': {'train_loss': 151.067224, 'train_total': 28, 'train_avg_loss': 5.395258}}
+2026-12-01 00:12:52,446 (client:495) INFO: {'Role': 'Client #6', 'Round': 40, 'Results_raw': {'train_loss': 141.431479, 'train_total': 30, 'train_avg_loss': 4.714383}}
+2026-12-01 00:12:53,685 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:55,629 (client:495) INFO: {'Role': 'Client #5', 'Round': 40, 'Results_raw': {'train_loss': 168.488799, 'train_total': 29, 'train_avg_loss': 5.809959}}
+2026-12-01 00:12:56,445 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:57,115 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:12:58,736 (client:495) INFO: {'Role': 'Client #4', 'Round': 40, 'Results_raw': {'train_loss': 170.386131, 'train_total': 28, 'train_avg_loss': 6.085219}}
+2026-12-01 00:13:01,952 (client:495) INFO: {'Role': 'Client #3', 'Round': 40, 'Results_raw': {'train_loss': 177.155103, 'train_total': 30, 'train_avg_loss': 5.90517}}
+2026-12-01 00:13:04,115 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:05,084 (client:495) INFO: {'Role': 'Client #2', 'Round': 40, 'Results_raw': {'train_loss': 154.630355, 'train_total': 29, 'train_avg_loss': 5.332081}}
+2026-12-01 00:13:05,160 (server:527) INFO: ----------- Starting a new training round (Round #41) -------------
+2026-12-01 00:13:05,368 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:08,294 (client:495) INFO: {'Role': 'Client #4', 'Round': 41, 'Results_raw': {'train_loss': 158.909565, 'train_total': 29, 'train_avg_loss': 5.47964}}
+2026-12-01 00:13:11,510 (client:495) INFO: {'Role': 'Client #2', 'Round': 41, 'Results_raw': {'train_loss': 166.673138, 'train_total': 30, 'train_avg_loss': 5.555771}}
+2026-12-01 00:13:13,263 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:14,464 (client:495) INFO: {'Role': 'Client #3', 'Round': 41, 'Results_raw': {'train_loss': 157.849946, 'train_total': 29, 'train_avg_loss': 5.443102}}
+2026-12-01 00:13:17,476 (client:495) INFO: {'Role': 'Client #1', 'Round': 41, 'Results_raw': {'train_loss': 158.487981, 'train_total': 30, 'train_avg_loss': 5.282933}}
+2026-12-01 00:13:17,759 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:19,288 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:20,403 (client:495) INFO: {'Role': 'Client #6', 'Round': 41, 'Results_raw': {'train_loss': 121.214487, 'train_total': 28, 'train_avg_loss': 4.329089}}
+2026-12-01 00:13:23,434 (client:495) INFO: {'Role': 'Client #5', 'Round': 41, 'Results_raw': {'train_loss': 162.434361, 'train_total': 30, 'train_avg_loss': 5.414479}}
+2026-12-01 00:13:23,519 (server:527) INFO: ----------- Starting a new training round (Round #42) -------------
+2026-12-01 00:13:26,589 (client:495) INFO: {'Role': 'Client #4', 'Round': 42, 'Results_raw': {'train_loss': 158.431988, 'train_total': 30, 'train_avg_loss': 5.281066}}
+2026-12-01 00:13:29,136 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:29,582 (client:495) INFO: {'Role': 'Client #1', 'Round': 42, 'Results_raw': {'train_loss': 149.067266, 'train_total': 29, 'train_avg_loss': 5.140251}}
+2026-12-01 00:13:32,630 (client:495) INFO: {'Role': 'Client #6', 'Round': 42, 'Results_raw': {'train_loss': 142.291979, 'train_total': 30, 'train_avg_loss': 4.743066}}
+2026-12-01 00:13:35,675 (client:495) INFO: {'Role': 'Client #5', 'Round': 42, 'Results_raw': {'train_loss': 155.354384, 'train_total': 30, 'train_avg_loss': 5.178479}}
+2026-12-01 00:13:38,679 (client:495) INFO: {'Role': 'Client #2', 'Round': 42, 'Results_raw': {'train_loss': 152.563739, 'train_total': 30, 'train_avg_loss': 5.085458}}
+2026-12-01 00:13:41,692 (client:495) INFO: {'Role': 'Client #3', 'Round': 42, 'Results_raw': {'train_loss': 161.718069, 'train_total': 30, 'train_avg_loss': 5.390602}}
+2026-12-01 00:13:41,768 (server:527) INFO: ----------- Starting a new training round (Round #43) -------------
+2026-12-01 00:13:44,867 (client:495) INFO: {'Role': 'Client #5', 'Round': 43, 'Results_raw': {'train_loss': 204.671109, 'train_total': 30, 'train_avg_loss': 6.82237}}
+2026-12-01 00:13:47,907 (client:495) INFO: {'Role': 'Client #1', 'Round': 43, 'Results_raw': {'train_loss': 159.463172, 'train_total': 30, 'train_avg_loss': 5.315439}}
+2026-12-01 00:13:50,265 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:50,814 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:50,936 (client:495) INFO: {'Role': 'Client #4', 'Round': 43, 'Results_raw': {'train_loss': 145.130858, 'train_total': 28, 'train_avg_loss': 5.183245}}
+2026-12-01 00:13:53,996 (client:495) INFO: {'Role': 'Client #2', 'Round': 43, 'Results_raw': {'train_loss': 198.473254, 'train_total': 30, 'train_avg_loss': 6.615775}}
+2026-12-01 00:13:54,082 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:54,321 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:54,563 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:55,797 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:56,139 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:13:56,746 (client:495) INFO: {'Role': 'Client #3', 'Round': 43, 'Results_raw': {'train_loss': 140.547142, 'train_total': 25, 'train_avg_loss': 5.621886}}
+2026-12-01 00:13:59,776 (client:495) INFO: {'Role': 'Client #6', 'Round': 43, 'Results_raw': {'train_loss': 161.863803, 'train_total': 30, 'train_avg_loss': 5.39546}}
+2026-12-01 00:13:59,852 (server:527) INFO: ----------- Starting a new training round (Round #44) -------------
+2026-12-01 00:14:02,716 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:14:02,839 (client:495) INFO: {'Role': 'Client #6', 'Round': 44, 'Results_raw': {'train_loss': 147.74912, 'train_total': 29, 'train_avg_loss': 5.094797}}
+2026-12-01 00:14:04,382 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:14:05,891 (client:495) INFO: {'Role': 'Client #3', 'Round': 44, 'Results_raw': {'train_loss': 173.228182, 'train_total': 29, 'train_avg_loss': 5.973386}}
+2026-12-01 00:14:08,936 (client:495) INFO: {'Role': 'Client #4', 'Round': 44, 'Results_raw': {'train_loss': 174.148642, 'train_total': 30, 'train_avg_loss': 5.804955}}
+2026-12-01 00:14:12,014 (client:495) INFO: {'Role': 'Client #2', 'Round': 44, 'Results_raw': {'train_loss': 163.56762, 'train_total': 30, 'train_avg_loss': 5.452254}}
+2026-12-01 00:14:15,006 (client:495) INFO: {'Role': 'Client #5', 'Round': 44, 'Results_raw': {'train_loss': 169.458935, 'train_total': 30, 'train_avg_loss': 5.648631}}
+2026-12-01 00:14:18,019 (client:495) INFO: {'Role': 'Client #1', 'Round': 44, 'Results_raw': {'train_loss': 163.955561, 'train_total': 30, 'train_avg_loss': 5.465185}}
+2026-12-01 00:14:18,095 (server:527) INFO: ----------- Starting a new training round (Round #45) -------------
+2026-12-01 00:14:21,038 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:14:21,058 (client:495) INFO: {'Role': 'Client #2', 'Round': 45, 'Results_raw': {'train_loss': 145.873426, 'train_total': 29, 'train_avg_loss': 5.030118}}
+2026-12-01 00:14:21,238 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:14:21,574 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:14:23,980 (client:495) INFO: {'Role': 'Client #1', 'Round': 45, 'Results_raw': {'train_loss': 131.388867, 'train_total': 28, 'train_avg_loss': 4.69246}}
+2026-12-01 00:14:27,019 (client:495) INFO: {'Role': 'Client #4', 'Round': 45, 'Results_raw': {'train_loss': 164.898732, 'train_total': 30, 'train_avg_loss': 5.496624}}
+2026-12-01 00:14:30,112 (client:495) INFO: {'Role': 'Client #3', 'Round': 45, 'Results_raw': {'train_loss': 159.378687, 'train_total': 30, 'train_avg_loss': 5.312623}}
+2026-12-01 00:14:33,154 (client:495) INFO: {'Role': 'Client #6', 'Round': 45, 'Results_raw': {'train_loss': 128.705903, 'train_total': 30, 'train_avg_loss': 4.290197}}
+2026-12-01 00:14:36,912 (client:495) INFO: {'Role': 'Client #5', 'Round': 45, 'Results_raw': {'train_loss': 177.158238, 'train_total': 30, 'train_avg_loss': 5.905275}}
+2026-12-01 00:14:36,988 (server:527) INFO: ----------- Starting a new training round (Round #46) -------------
+2026-12-01 00:14:39,651 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 00:14:39,976 (client:495) INFO: {'Role': 'Client #6', 'Round': 46, 'Results_raw': {'train_loss': 140.78781, 'train_total': 29, 'train_avg_loss': 4.854752}}
+2026-12-01 00:14:40,256 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.

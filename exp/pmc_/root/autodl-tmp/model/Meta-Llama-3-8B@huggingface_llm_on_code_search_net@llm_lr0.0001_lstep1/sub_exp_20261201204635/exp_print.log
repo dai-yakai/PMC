@@ -1,0 +1,4 @@
+2026-12-01 20:46:35,766 (logging:132) INFO: the current machine is at 127.0.0.1
+2026-12-01 20:46:35,767 (logging:134) INFO: the current dir is /root/PMC_1
+2026-12-01 20:46:35,767 (logging:135) INFO: the output dir is exp/pmc_/root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm_on_code_search_net@llm_lr0.0001_lstep1/sub_exp_20261201204635
+2026-12-01 20:46:36,898 (dataloader:321) INFO: Loading code search net data file...

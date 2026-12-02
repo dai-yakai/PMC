@@ -1,0 +1,10 @@
+2026-12-01 18:59:51,320 (logging:132) INFO: the current machine is at 127.0.0.1
+2026-12-01 18:59:51,321 (logging:134) INFO: the current dir is /root/PMC_1
+2026-12-01 18:59:51,321 (logging:135) INFO: the output dir is exp/pmc_/root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm_on_code_search_net@llm_lr0.0002_lstep1/sub_exp_20261201185951
+2026-12-01 18:59:52,448 (dataloader:321) INFO: Loading code search net data file...
+2026-12-01 19:00:08,019 (dataloader:344) INFO: Subsample python with rate 0.1: the sample size is # 41217 (the raw size is 412178).
+2026-12-01 19:00:13,813 (dataloader:344) INFO: Subsample javascript with rate 0.1: the sample size is # 12388 (the raw size is 123889).
+2026-12-01 19:00:29,084 (dataloader:344) INFO: Subsample java with rate 0.1: the sample size is # 45445 (the raw size is 454451).
+2026-12-01 19:00:30,687 (dataloader:344) INFO: Subsample ruby with rate 0.1: the sample size is # 4879 (the raw size is 48791).
+2026-12-01 19:00:48,147 (dataloader:344) INFO: Subsample php with rate 0.1: the sample size is # 52371 (the raw size is 523712).
+2026-12-01 19:00:57,871 (dataloader:344) INFO: Subsample go with rate 0.1: the sample size is # 31783 (the raw size is 317832).

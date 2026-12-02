@@ -1,0 +1,79 @@
+use_gpu: True
+device: 0
+eval_device: 0
+seed: 4
+
+federate:
+  mode: standalone
+  method: "pmc"
+  client_num: 6
+  total_round_num: 500
+  share_local_model: True
+  save_to: "exp/fed_csn_llama3_lora8"   
+  resource_info_file: "yaml/HumanEval_train_resource_info.pkl"
+
+asyn:
+  use: True                     
+  min_received_num: 2          
+  staleness_toleration: 5       
+  staleness_discount_factor: 0.5
+
+pmc:
+  method: 'pmc'   # 'pmc' 或 'is'
+  use_raw_gradient: true
+  probability: 'estimated' 
+  server_lr: 0.0002
+  window: 1024
+
+data:
+  root: /root/autodl-tmp/data/code_search_net/csn_raw
+  type: 'code_search_net@llm'
+  splitter: 'lda'          # 官方说明 code_search_net@llm 可用 LDASplitter 或 MetaSplitter 分 6 客户端[citation:2]
+  splits: [0.89, 0.1, 0.01]
+  subsample: 0.01
+
+model:
+  type: '/root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm'
+
+llm:
+  tok_len: 256
+  chat:
+    max_len: 1000
+    max_history_len: 10
+  adapter:
+    use: True
+    args: [{
+      'adapter_package': 'peft',
+      'adapter_method': 'lora',
+      'r': 8,
+      'lora_alpha': 32,
+      'lora_dropout': 0.1
+    }]
+
+
+lora:
+  use_lora: False
+  method: 'none'
+
+trainer:
+  type: llmtrainer
+
+train:
+  local_update_steps: 1
+  batch_or_epoch: batch
+  is_enable_half: False
+  optimizer:
+    type: 'SGD'
+    lr: 1e-4
+
+dataloader:
+  batch_size: 1
+
+eval:
+  freq: 50000000
+  metrics: ['loss']
+  best_res_update_round_wise_key: val_loss
+
+# ===== 早停 =====
+early_stop:
+  patience: 0

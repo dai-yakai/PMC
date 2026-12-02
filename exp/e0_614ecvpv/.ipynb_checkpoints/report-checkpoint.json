@@ -1,0 +1,230 @@
+{
+  "passed": true,
+  "updater": "/root/PMC_1/federatedscope/core/aggregators/pmc_aggregators.py",
+  "updater_sha256": "851ec4a0978ae044fdf838afeac3a4f47e4cd49b2d77790b1bada9906097c382",
+  "seed": 20261126,
+  "samples_per_q": 1000000,
+  "quadratic_steps_per_run": 4000,
+  "lr": 0.005,
+  "beta1": 0.9,
+  "beta2": [
+    0.9,
+    0.99,
+    0.999
+  ],
+  "epsilon": 1e-08,
+  "numpy": "2.5.5",
+  "cases": [
+    {
+      "q": [
+        0.5,
+        0.5
+      ],
+      "frozen_counts": [
+        500820,
+        499180
+      ],
+      "quadratic_counts": [
+        2063,
+        1937
+      ],
+      "runs": [
+        {
+          "method": "is",
+          "beta2": 0.9,
+          "final_residual": [
+            -0.0013720982242375612,
+            -0.0008309307741001248
+          ],
+          "final_target_loss": 6.432748720756254e-07
+        },
+        {
+          "method": "pmc",
+          "beta2": 0.9,
+          "final_residual": [
+            -0.0013720982242375612,
+            -0.0008309307741001248
+          ],
+          "final_target_loss": 6.432748720756254e-07
+        },
+        {
+          "method": "is",
+          "beta2": 0.99,
+          "final_residual": [
+            -0.0008616271079517901,
+            -1.4269921848608647e-06
+          ],
+          "final_target_loss": 1.8560082736601535e-07
+        },
+        {
+          "method": "pmc",
+          "beta2": 0.99,
+          "final_residual": [
+            -0.0008616271079517901,
+            -1.4269921848608647e-06
+          ],
+          "final_target_loss": 1.8560082736601535e-07
+        },
+        {
+          "method": "is",
+          "beta2": 0.999,
+          "final_residual": [
+            -3.5032461608120427e-44,
+            -6.726232628759122e-44
+          ],
+          "final_target_loss": 1.437873475985704e-87
+        },
+        {
+          "method": "pmc",
+          "beta2": 0.999,
+          "final_residual": [
+            -3.5032461608120427e-44,
+            -6.726232628759122e-44
+          ],
+          "final_target_loss": 1.437873475985704e-87
+        }
+      ]
+    },
+    {
+      "q": [
+        0.9,
+        0.1
+      ],
+      "frozen_counts": [
+        900169,
+        99831
+      ],
+      "quadratic_counts": [
+        3614,
+        386
+      ],
+      "runs": [
+        {
+          "method": "is",
+          "beta2": 0.9,
+          "final_residual": [
+            0.000310957693727687,
+            0.0020480130333453417
+          ],
+          "final_target_loss": 1.0727630180102074e-06
+        },
+        {
+          "method": "pmc",
+          "beta2": 0.9,
+          "final_residual": [
+            8.275754225905985e-05,
+            -0.005133039318025112
+          ],
+          "final_target_loss": 6.588735362798117e-06
+        },
+        {
+          "method": "is",
+          "beta2": 0.99,
+          "final_residual": [
+            1.4455941709456965e-05,
+            0.003294967580586672
+          ],
+          "final_target_loss": 2.714255082841973e-06
+        },
+        {
+          "method": "pmc",
+          "beta2": 0.99,
+          "final_residual": [
+            -7.027325636954629e-07,
+            -0.00076532072853297
+          ],
+          "final_target_loss": 1.4642907783882298e-07
+        },
+        {
+          "method": "is",
+          "beta2": 0.999,
+          "final_residual": [
+            2.0879347118439774e-43,
+            1.6688748327363342e-18
+          ],
+          "final_target_loss": 6.962858018351819e-37
+        },
+        {
+          "method": "pmc",
+          "beta2": 0.999,
+          "final_residual": [
+            -4.344025239406933e-44,
+            -3.923635700109488e-44
+          ],
+          "final_target_loss": 8.566368096944533e-88
+        }
+      ]
+    },
+    {
+      "q": [
+        0.99,
+        0.01
+      ],
+      "frozen_counts": [
+        989916,
+        10084
+      ],
+      "quadratic_counts": [
+        3961,
+        39
+      ],
+      "runs": [
+        {
+          "method": "is",
+          "beta2": 0.9,
+          "final_residual": [
+            0.00021265048417262733,
+            0.01082474272698164
+          ],
+          "final_target_loss": 2.930506883344019e-05
+        },
+        {
+          "method": "pmc",
+          "beta2": 0.9,
+          "final_residual": [
+            8.390033326577395e-05,
+            0.15595686435699463
+          ],
+          "final_target_loss": 0.006080637644832986
+        },
+        {
+          "method": "is",
+          "beta2": 0.99,
+          "final_residual": [
+            0.00012604104995261878,
+            -0.028940273448824883
+          ],
+          "final_target_loss": 0.00020938882840975791
+        },
+        {
+          "method": "pmc",
+          "beta2": 0.99,
+          "final_residual": [
+            -0.00012038310524076223,
+            -0.291207879781723
+          ],
+          "final_target_loss": 0.02120051093476462
+        },
+        {
+          "method": "is",
+          "beta2": 0.999,
+          "final_residual": [
+            -6.305843089461677e-44,
+            0.010210208594799042
+          ],
+          "final_target_loss": 2.6062089887327056e-05
+        },
+        {
+          "method": "pmc",
+          "beta2": 0.999,
+          "final_residual": [
+            -6.165713243029195e-44,
+            0.002091599628329277
+          ],
+          "final_target_loss": 1.0936972513067925e-06
+        }
+      ]
+    }
+  ],
+  "plot_written": true
+}

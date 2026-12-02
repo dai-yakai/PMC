@@ -1,0 +1,6 @@
+{'Role': 'Client #5', 'Round': 0, 'Results_raw': {'train_loss': 0.0, 'train_total': 0, 'train_avg_loss': 0}}
+{'Role': 'Client #6', 'Round': 0, 'Results_raw': {'train_loss': 1.0643746852874756, 'train_total': 1, 'train_avg_loss': 1.0643746852874756}}
+{'Role': 'Client #4', 'Round': 0, 'Results_raw': {'train_loss': 0.35755327343940735, 'train_total': 1, 'train_avg_loss': 0.35755327343940735}}
+{'Role': 'Client #1', 'Round': 0, 'Results_raw': {'train_loss': 1.8870924711227417, 'train_total': 1, 'train_avg_loss': 1.8870924711227417}}
+{'Role': 'Client #2', 'Round': 0, 'Results_raw': {'train_loss': 1.291590929031372, 'train_total': 1, 'train_avg_loss': 1.291590929031372}}
+{'Role': 'Client #3', 'Round': 0, 'Results_raw': {'train_loss': 0.9809901714324951, 'train_total': 1, 'train_avg_loss': 0.9809901714324951}}

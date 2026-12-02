@@ -1,0 +1,927 @@
+2026-12-01 15:42:46,704 (logging:132) INFO: the current machine is at 127.0.0.1
+2026-12-01 15:42:46,704 (logging:134) INFO: the current dir is /root/PMC_1
+2026-12-01 15:42:46,704 (logging:135) INFO: the output dir is exp/FedAvg_/root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm_on_code_search_net@llm_lr0.0002_lstep1/sub_exp_20261201154246
+2026-12-01 15:42:47,915 (dataloader:321) INFO: Loading code search net data file...
+2026-12-01 15:43:03,680 (dataloader:344) INFO: Subsample python with rate 0.1: the sample size is # 41217 (the raw size is 412178).
+2026-12-01 15:43:09,668 (dataloader:344) INFO: Subsample javascript with rate 0.1: the sample size is # 12388 (the raw size is 123889).
+2026-12-01 15:43:25,045 (dataloader:344) INFO: Subsample java with rate 0.1: the sample size is # 45445 (the raw size is 454451).
+2026-12-01 15:43:26,658 (dataloader:344) INFO: Subsample ruby with rate 0.1: the sample size is # 4879 (the raw size is 48791).
+2026-12-01 15:43:44,284 (dataloader:344) INFO: Subsample php with rate 0.1: the sample size is # 52371 (the raw size is 523712).
+2026-12-01 15:43:54,342 (dataloader:344) INFO: Subsample go with rate 0.1: the sample size is # 31783 (the raw size is 317832).
+2026-12-01 15:47:40,818 (base_translator:120) WARNING: Cannot access train label distribution for splitter, split dataset without considering train label.
+2026-12-01 15:47:52,127 (config:243) INFO: the used configs are: 
+FedSteer:
+  use: False
+adapter:
+  use: False
+aggregator:
+  BFT_args:
+    
+  byzantine_node_num: 0
+  inside_weight: 1.0
+  num_agg_groups: 1
+  num_agg_topk: []
+  outside_weight: 0.0
+  robust_rule: fedavg
+asyn:
+  aggregator: goal_achieved
+  broadcast_manner: after_aggregating
+  min_received_num: 6
+  min_received_rate: -1.0
+  overselection: False
+  staleness_discount_factor: 0.5
+  staleness_toleration: 5
+  time_budget: 0
+  use: True
+attack:
+  alpha_TV: 0.001
+  alpha_prop_loss: 0
+  attack_method: 
+  attacker_id: -1
+  classifier_PIA: randomforest
+  edge_num: 100
+  edge_path: edge_data/
+  freq: 10
+  info_diff_type: l2
+  inject_round: 0
+  insert_round: 100000
+  label_type: dirty
+  max_ite: 400
+  mean: [0.9637]
+  mia_is_simulate_in: False
+  mia_simulate_in_round: 20
+  pgd_eps: 2
+  pgd_lr: 0.1
+  pgd_poisoning: False
+  poison_ratio: 0.5
+  reconstruct_lr: 0.01
+  reconstruct_optim: Adam
+  scale_para: 1.0
+  scale_poisoning: False
+  self_epoch: 6
+  self_lr: 0.05
+  self_opt: False
+  setting: fix
+  std: [0.1592]
+  target_label_ind: -1
+  trigger_path: trigger/
+  trigger_type: edge
+backend: torch
+cfg_file: 
+check_completeness: False
+criterion:
+  type: MSELoss
+data:
+  args: []
+  batch_size: 64
+  cSBM_phi: [0.5, 0.5, 0.5]
+  cache_dir: 
+  consistent_label_distribution: True
+  drop_last: False
+  file_path: 
+  hetero_data_name: []
+  hetero_synth_batch_size: 32
+  hetero_synth_feat_dim: 128
+  hetero_synth_prim_weight: 0.5
+  is_debug: False
+  label_list: []
+  loader: 
+  matched: True
+  max_query_len: 128
+  max_seq_len: 384
+  max_tgt_len: 128
+  num_contrast: 0
+  num_labels: 2
+  num_of_client_for_data: []
+  num_steps: 30
+  num_workers: 0
+  pre_transform: []
+  quadratic:
+    dim: 1
+    max_curv: 12.5
+    min_curv: 0.02
+  root: /root/autodl-tmp/data/code_search_net/csn_raw
+  save_data: False
+  server_holds_all: False
+  shuffle: True
+  sizes: [10, 5]
+  splits: [0.89, 0.1, 0.01]
+  splitter: lda
+  splitter_args: []
+  subsample: 0.1
+  target_transform: []
+  test_pre_transform: []
+  test_target_transform: []
+  test_transform: []
+  transform: []
+  trunc_stride: 128
+  type: code_search_net@llm
+  val_pre_transform: []
+  val_target_transform: []
+  val_transform: []
+  walk_length: 2
+dataloader:
+  batch_size: 1
+  drop_last: False
+  num_steps: 30
+  num_workers: 0
+  pin_memory: False
+  shuffle: True
+  sizes: [10, 5]
+  theta: -1
+  type: base
+  walk_length: 2
+device: 0
+distribute:
+  use: False
+early_stop:
+  delta: 0.0
+  improve_indicator_mode: best
+  patience: 0
+eval:
+  best_res_update_round_wise_key: val_loss
+  count_flops: True
+  freq: 50
+  metrics: ['loss']
+  monitoring: []
+  report: ['weighted_avg', 'avg', 'fairness', 'raw']
+  split: ['test', 'val']
+eval_device: 0
+expname: FedAvg_/root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm_on_code_search_net@llm_lr0.0002_lstep1
+expname_tag: 
+feat_engr:
+  num_bins: 5
+  scenario: hfl
+  secure:
+    dp:
+      
+    encrypt:
+      type: dummy
+    key_size: 3072
+    type: encrypt
+  selec_threshold: 0.05
+  selec_woe_binning: quantile
+  type: 
+federate:
+  atc_load_from: 
+  atc_vanilla: False
+  client_idx_for_local_train: 0
+  client_num: 6
+  data_weighted_aggr: False
+  freeze_A: False
+  ignore_weight: False
+  join_in_info: []
+  make_global_eval: False
+  master_addr: 127.0.0.1
+  master_port: 29500
+  merge_test_data: False
+  merge_val_data: False
+  method: FedAvg
+  mode: standalone
+  online_aggr: False
+  process_num: 1
+  resource_info_file: 
+  restore_from: 
+  sample_client_num: 6
+  sample_client_rate: -1.0
+  sampler: uniform
+  save_client_model: False
+  save_freq: -1
+  save_to: exp/fed_csn_llama3_lora8
+  share_local_model: True
+  total_round_num: 500
+  unseen_clients_rate: 0.0
+  use_diff: False
+  use_ss: False
+fedopt:
+  use: False
+fedprox:
+  use: False
+fedsageplus:
+  a: 1.0
+  b: 1.0
+  c: 1.0
+  fedgen_epoch: 200
+  gen_hidden: 128
+  hide_portion: 0.5
+  loc_epoch: 1
+  num_pred: 5
+fedswa:
+  use: False
+finetune:
+  batch_or_epoch: epoch
+  before_eval: False
+  epoch_linear: 10
+  freeze_param: 
+  local_param: []
+  local_update_steps: 1
+  lr_linear: 0.005
+  optimizer:
+    lr: 0.1
+    type: SGD
+  scheduler:
+    type: 
+    warmup_ratio: 0.0
+  simple_tuning: False
+  weight_decay: 0.0
+flitplus:
+  factor_ema: 0.8
+  lambdavat: 0.5
+  tmpFed: 0.5
+  weightReg: 1.0
+gcflplus:
+  EPS_1: 0.05
+  EPS_2: 0.1
+  seq_length: 5
+  standardize: False
+grad:
+  grad_accum_count: 1
+  grad_clip: -1.0
+hpo:
+  fedex:
+    cutoff: 0.0
+    diff: False
+    eta0: -1.0
+    flatten_ss: True
+    gamma: 0.0
+    pi_lr: 0.01
+    psn: False
+    sched: auto
+    ss: 
+    use: False
+  fts:
+    M: 100
+    M_target: 200
+    allow_load_existing_info: True
+    diff: False
+    fed_bo_max_iter: 50
+    g_var: 1e-06
+    gp_opt_schedule: 1
+    local_bo_epochs: 50
+    local_bo_max_iter: 50
+    ls: 1.0
+    obs_noise: 1e-06
+    ss: 
+    target_clients: []
+    use: False
+    v_kernel: 1.0
+    var: 0.1
+  init_cand_num: 16
+  larger_better: False
+  metric: client_summarized_weighted_avg.val_loss
+  num_workers: 0
+  pbt:
+    max_stage: 5
+    perf_threshold: 0.1
+  pfedhpo:
+    discrete: False
+    ss: 
+    target_fl_total_round: 1000
+    train_anchor: False
+    train_fl: False
+    use: False
+  scheduler: rs
+  sha:
+    budgets: []
+    elim_rate: 3
+    iter: 0
+  ss: 
+  table:
+    eps: 0.1
+    idx: 0
+    num: 27
+  trial_index: 0
+  working_folder: hpo
+llm:
+  adapter:
+    args: [{'adapter_package': 'peft', 'adapter_method': 'lora', 'r': 8, 'lora_alpha': 32, 'lora_dropout': 0.1}]
+    mv_to_cpu: False
+    use: True
+  cache:
+    model: 
+  chat:
+    max_history_len: 10
+    max_len: 1000
+  deepspeed:
+    ds_config: 
+    use: False
+  offsite_tuning:
+    emu_align:
+      data:
+        root: data
+        splits: [0.8, 0.1, 0.1]
+        type: alpaca@llm
+      exit_after_align: False
+      restore_from: 
+      save_to: 
+      train:
+        batch_or_epoch: batch
+        kd_loss_weight: 0.9
+        lm_loss_weight: 0.1
+        local_update_steps: 10
+        optimizer:
+          lr: 0.01
+          type: SGD
+      use: False
+    emu_l: 1
+    emu_r: 10
+    eval_type: emu
+    kwargs: [{}]
+    strategy: drop_layer
+    use: False
+  retry_on_nan_loss: False
+  tok_len: 256
+lora:
+  ablation: 
+  initialshare: 
+  method: none
+  normalize: False
+  random_rotate: False
+  rescale: False
+  rolora: False
+  rotate: False
+  rotate_lambda: 1.5
+  rotate_reg: False
+  temp: 0.0
+  use_lora: False
+  warm_up: False
+  warm_up_lr: 0.01
+  warm_up_rounds: 100
+model:
+  contrast_temp: 1.0
+  contrast_topk: 100
+  downstream_tasks: []
+  dropout: 0.5
+  embed_size: 8
+  gamma: 0
+  graph_pooling: mean
+  hidden: 256
+  in_channels: 0
+  input_shape: ()
+  label_smoothing: 0.1
+  lambda_: 0.1
+  layer: 2
+  length_penalty: 2.0
+  max_answer_len: 30
+  max_length: 200
+  max_tree_depth: 3
+  min_length: 1
+  model_num_per_trainer: 1
+  model_type: google/bert_uncased_L-2_H-128_A-2
+  n_best_size: 20
+  no_repeat_ngram_size: 3
+  null_score_diff_threshold: 0.0
+  num_beams: 5
+  num_item: 0
+  num_labels: 1
+  num_of_trees: 10
+  num_user: 0
+  out_channels: 1
+  pretrain_tasks: []
+  stage: 
+  task: node
+  type: /root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm
+  use_bias: True
+  use_contrastive_loss: False
+nbafl:
+  use: False
+outdir: exp/FedAvg_/root/autodl-tmp/model/Meta-Llama-3-8B@huggingface_llm_on_code_search_net@llm_lr0.0002_lstep1/sub_exp_20261201154246
+personalization:
+  K: 5
+  beta: 1.0
+  epoch_feature: 1
+  epoch_linear: 2
+  local_param: []
+  local_update_steps: 1
+  lr: 0.0002
+  lr_feature: 0.1
+  lr_linear: 0.1
+  regular_weight: 0.1
+  share_non_trainable_para: False
+  weight_decay: 0.0
+pmc:
+  arrival_q: []
+  method: pmc
+  microbatches: 2
+  precision: bf16
+  probability: estimated
+  server_lr: 0.0002
+  use_raw_gradient: False
+print_decimal_digits: 6
+quantization:
+  method: none
+  nbits: 8
+regularizer:
+  mu: 0.0
+  type: 
+seed: 4
+sgdmf:
+  use: False
+train:
+  batch_or_epoch: batch
+  data_para_dids: []
+  is_enable_half: True
+  local_update_steps: 1
+  optimizer:
+    lr: 0.0002
+    type: SGD
+    weight_decay: 0.0
+  scheduler:
+    type: 
+    warmup_ratio: 0.0
+  vera:
+    lr_c: 0.01
+trainer:
+  disp_freq: 50
+  local_entropy:
+    alpha: 0.75
+    eps: 0.0001
+    gamma: 0.03
+    inc_factor: 1.0
+  sam:
+    adaptive: False
+    eta: 0.0
+    rho: 1.0
+  type: llmtrainer
+  val_freq: 100000000
+use_gpu: True
+verbose: 1
+vertical:
+  use: False
+wandb:
+  use: False
+2026-12-01 15:47:52,226 (utils:167) INFO: The device information file is not provided
+2026-12-01 15:47:52,234 (model_builder:137) WARNING: The input shape is None. Please specify the `data.input_shape`(a tuple) or give the representative data to `get_model` if necessary
+2026-12-01 15:49:50,331 (fed_runner:178) INFO: Server has been set up ... 
+2026-12-01 15:50:20,740 (fed_runner:228) INFO: Client 1 has been set up ... 
+2026-12-01 15:50:51,771 (fed_runner:228) INFO: Client 2 has been set up ... 
+2026-12-01 15:51:23,597 (fed_runner:228) INFO: Client 3 has been set up ... 
+2026-12-01 15:51:54,149 (fed_runner:228) INFO: Client 4 has been set up ... 
+2026-12-01 15:52:24,684 (fed_runner:228) INFO: Client 5 has been set up ... 
+2026-12-01 15:52:55,785 (fed_runner:228) INFO: Client 6 has been set up ... 
+2026-12-01 15:52:55,787 (trainer:343) INFO: Model meta-info: <class 'federatedscope.llm.model.adapter_builder.AdapterModel'>.
+2026-12-01 15:52:55,808 (trainer:351) INFO: Num of original para names: 128.
+2026-12-01 15:52:55,808 (trainer:352) INFO: Num of original trainable para names: 419.
+2026-12-01 15:52:55,808 (trainer:354) INFO: Num of preserved para names in local update: 128. 
+Preserved para names in local update: {'base_model.model.model.layers.5.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.2.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.26.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.10.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.22.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.24.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.23.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.23.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.25.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.16.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.4.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.31.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.2.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.12.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.16.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.11.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.21.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.13.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.23.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.18.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.17.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.31.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.30.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.5.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.9.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.7.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.12.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.5.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.5.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.6.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.8.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.10.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.7.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.18.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.21.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.22.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.29.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.15.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.2.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.26.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.16.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.17.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.11.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.13.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.19.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.8.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.28.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.31.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.12.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.8.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.20.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.4.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.9.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.10.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.23.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.30.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.3.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.16.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.31.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.25.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.29.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.27.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.15.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.8.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.14.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.20.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.1.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.19.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.6.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.24.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.27.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.22.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.24.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.29.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.9.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.17.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.1.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.17.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.26.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.28.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.6.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.27.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.11.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.21.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.30.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.28.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.4.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.6.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.3.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.1.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.18.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.11.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.22.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.24.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.19.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.21.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.7.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.14.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.20.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.30.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.1.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.25.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.14.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.14.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.26.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.29.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.19.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.27.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.20.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.7.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.10.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.12.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.18.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.13.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.2.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.15.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.4.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.3.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.13.self_attn.q_proj.lora_B.default.weight', 'base_model.model.model.layers.28.self_attn.q_proj.lora_A.default.weight', 'base_model.model.model.layers.3.self_attn.v_proj.lora_B.default.weight', 'base_model.model.model.layers.9.self_attn.v_proj.lora_A.default.weight', 'base_model.model.model.layers.15.self_attn.q_proj.lora_A.default.weight'}.
+2026-12-01 15:52:55,809 (trainer:358) INFO: Num of filtered para names in local update: 0. 
+Filtered para names in local update: set().
+2026-12-01 15:52:55,810 (trainer:363) INFO: After register default hooks,
+	the hooks_in_train is:
+	{
+	  "on_fit_start": [
+	    "_hook_on_fit_start_numerical_precision",
+	    "_hook_on_data_parallel_init",
+	    "_hook_on_fit_start_init",
+	    "_hook_on_fit_start_calculate_model_size"
+	  ],
+	  "on_epoch_start": [
+	    "_hook_on_epoch_start"
+	  ],
+	  "on_batch_start": [
+	    "_hook_on_batch_start_init"
+	  ],
+	  "on_batch_forward": [
+	    "_hook_on_batch_forward",
+	    "_hook_on_batch_forward_regularizer",
+	    "_hook_on_batch_forward_flop_count"
+	  ],
+	  "on_batch_backward": [
+	    "_hook_on_batch_backward"
+	  ],
+	  "on_batch_end": [
+	    "_hook_on_batch_end"
+	  ],
+	  "on_fit_end": [
+	    "_hook_on_fit_end"
+	  ]
+	};
+	the hooks_in_eval is:
+            t{
+	  "on_fit_start": [
+	    "_hook_on_fit_start_numerical_precision",
+	    "_hook_on_data_parallel_init",
+	    "_hook_on_fit_start_init"
+	  ],
+	  "on_epoch_start": [
+	    "_hook_on_epoch_start"
+	  ],
+	  "on_batch_start": [
+	    "_hook_on_batch_start_init"
+	  ],
+	  "on_batch_forward": [
+	    "_hook_on_batch_forward"
+	  ],
+	  "on_batch_end": [
+	    "_hook_on_batch_end"
+	  ],
+	  "on_fit_end": [
+	    "_hook_on_fit_end"
+	  ]
+	}
+2026-12-01 15:53:28,105 (server:1063) INFO: ----------- Starting training (Round #0) -------------
+2026-12-01 15:53:28,532 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 15:53:28,532 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 15:53:28,532 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 15:53:28,667 (client:495) INFO: {'Role': 'Client #5', 'Round': 0, 'Results_raw': {'train_loss': 2.739084, 'train_total': 1, 'train_avg_loss': 2.739084}}
+2026-12-01 15:53:28,756 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 15:53:28,756 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 15:53:28,756 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 15:53:28,850 (client:495) INFO: {'Role': 'Client #6', 'Round': 0, 'Results_raw': {'train_loss': 1.842382, 'train_total': 1, 'train_avg_loss': 1.842382}}
+2026-12-01 15:53:28,928 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:53:28,928 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 15:53:28,928 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 15:53:28,929 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 15:53:28,943 (client:495) INFO: {'Role': 'Client #4', 'Round': 0, 'Results_raw': {'train_loss': 0.0, 'train_total': 0, 'train_avg_loss': 0}}
+2026-12-01 15:53:29,022 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 15:53:29,022 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 15:53:29,022 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 15:53:29,096 (client:495) INFO: {'Role': 'Client #1', 'Round': 0, 'Results_raw': {'train_loss': 1.293719, 'train_total': 1, 'train_avg_loss': 1.293719}}
+2026-12-01 15:53:29,175 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 15:53:29,176 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 15:53:29,176 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 15:53:29,245 (client:495) INFO: {'Role': 'Client #2', 'Round': 0, 'Results_raw': {'train_loss': 1.136272, 'train_total': 1, 'train_avg_loss': 1.136272}}
+2026-12-01 15:53:29,335 (trainer:467) WARNING: When using count flops functions, torch's garbage collection mechanism may not be timely resulting in OOM, please set `cfg.eval.count_flops` to `False` to avoid error or warning like this.
+2026-12-01 15:53:29,335 (trainer:472) ERROR: No module named 'fvcore'
+2026-12-01 15:53:29,335 (trainer:474) WARNING: current flop count implementation is for general LLM trainer case: 1) ctx.data_batch contains [input_ids, labels, attn_mask]; and 2) the ctx.model takes first two arguments should be and attention_mask. If ctx.model is an adapter model, the model in 2) has been replaced by ctx.model.model. Please check the forward format or implement your own flop_count function
+2026-12-01 15:53:29,402 (client:495) INFO: {'Role': 'Client #3', 'Round': 0, 'Results_raw': {'train_loss': 1.781446, 'train_total': 1, 'train_avg_loss': 1.781446}}
+2026-12-01 15:53:29,471 (server:527) INFO: ----------- Starting a new training round (Round #1) -------------
+2026-12-01 15:53:29,613 (client:495) INFO: {'Role': 'Client #5', 'Round': 1, 'Results_raw': {'train_loss': 1.567762, 'train_total': 1, 'train_avg_loss': 1.567762}}
+2026-12-01 15:53:29,755 (client:495) INFO: {'Role': 'Client #4', 'Round': 1, 'Results_raw': {'train_loss': 1.350442, 'train_total': 1, 'train_avg_loss': 1.350442}}
+2026-12-01 15:53:29,901 (client:495) INFO: {'Role': 'Client #6', 'Round': 1, 'Results_raw': {'train_loss': 0.807864, 'train_total': 1, 'train_avg_loss': 0.807864}}
+2026-12-01 15:53:30,050 (client:495) INFO: {'Role': 'Client #1', 'Round': 1, 'Results_raw': {'train_loss': 0.766761, 'train_total': 1, 'train_avg_loss': 0.766761}}
+2026-12-01 15:53:30,198 (client:495) INFO: {'Role': 'Client #3', 'Round': 1, 'Results_raw': {'train_loss': 0.087031, 'train_total': 1, 'train_avg_loss': 0.087031}}
+2026-12-01 15:53:30,343 (client:495) INFO: {'Role': 'Client #2', 'Round': 1, 'Results_raw': {'train_loss': 1.724178, 'train_total': 1, 'train_avg_loss': 1.724178}}
+2026-12-01 15:53:30,405 (server:527) INFO: ----------- Starting a new training round (Round #2) -------------
+2026-12-01 15:53:30,562 (client:495) INFO: {'Role': 'Client #6', 'Round': 2, 'Results_raw': {'train_loss': 1.002188, 'train_total': 1, 'train_avg_loss': 1.002188}}
+2026-12-01 15:53:30,708 (client:495) INFO: {'Role': 'Client #4', 'Round': 2, 'Results_raw': {'train_loss': 0.998348, 'train_total': 1, 'train_avg_loss': 0.998348}}
+2026-12-01 15:53:30,858 (client:495) INFO: {'Role': 'Client #3', 'Round': 2, 'Results_raw': {'train_loss': 0.550314, 'train_total': 1, 'train_avg_loss': 0.550314}}
+2026-12-01 15:53:31,002 (client:495) INFO: {'Role': 'Client #5', 'Round': 2, 'Results_raw': {'train_loss': 1.205644, 'train_total': 1, 'train_avg_loss': 1.205644}}
+2026-12-01 15:53:31,146 (client:495) INFO: {'Role': 'Client #1', 'Round': 2, 'Results_raw': {'train_loss': 1.380007, 'train_total': 1, 'train_avg_loss': 1.380007}}
+2026-12-01 15:53:31,292 (client:495) INFO: {'Role': 'Client #2', 'Round': 2, 'Results_raw': {'train_loss': 0.745002, 'train_total': 1, 'train_avg_loss': 0.745002}}
+2026-12-01 15:53:31,354 (server:527) INFO: ----------- Starting a new training round (Round #3) -------------
+2026-12-01 15:53:31,509 (client:495) INFO: {'Role': 'Client #6', 'Round': 3, 'Results_raw': {'train_loss': 0.670632, 'train_total': 1, 'train_avg_loss': 0.670632}}
+2026-12-01 15:53:31,656 (client:495) INFO: {'Role': 'Client #2', 'Round': 3, 'Results_raw': {'train_loss': 1.056184, 'train_total': 1, 'train_avg_loss': 1.056184}}
+2026-12-01 15:53:31,801 (client:495) INFO: {'Role': 'Client #1', 'Round': 3, 'Results_raw': {'train_loss': 0.64915, 'train_total': 1, 'train_avg_loss': 0.64915}}
+2026-12-01 15:53:31,948 (client:495) INFO: {'Role': 'Client #4', 'Round': 3, 'Results_raw': {'train_loss': 3.568888, 'train_total': 1, 'train_avg_loss': 3.568888}}
+2026-12-01 15:53:32,097 (client:495) INFO: {'Role': 'Client #5', 'Round': 3, 'Results_raw': {'train_loss': 1.447996, 'train_total': 1, 'train_avg_loss': 1.447996}}
+2026-12-01 15:53:32,240 (client:495) INFO: {'Role': 'Client #3', 'Round': 3, 'Results_raw': {'train_loss': 2.776279, 'train_total': 1, 'train_avg_loss': 2.776279}}
+2026-12-01 15:53:32,309 (server:527) INFO: ----------- Starting a new training round (Round #4) -------------
+2026-12-01 15:53:32,455 (client:495) INFO: {'Role': 'Client #4', 'Round': 4, 'Results_raw': {'train_loss': 1.477818, 'train_total': 1, 'train_avg_loss': 1.477818}}
+2026-12-01 15:53:32,588 (client:495) INFO: {'Role': 'Client #1', 'Round': 4, 'Results_raw': {'train_loss': 1.445961, 'train_total': 1, 'train_avg_loss': 1.445961}}
+2026-12-01 15:53:32,732 (client:495) INFO: {'Role': 'Client #5', 'Round': 4, 'Results_raw': {'train_loss': 0.942077, 'train_total': 1, 'train_avg_loss': 0.942077}}
+2026-12-01 15:53:32,882 (client:495) INFO: {'Role': 'Client #3', 'Round': 4, 'Results_raw': {'train_loss': 0.177818, 'train_total': 1, 'train_avg_loss': 0.177818}}
+2026-12-01 15:53:33,036 (client:495) INFO: {'Role': 'Client #2', 'Round': 4, 'Results_raw': {'train_loss': 0.863057, 'train_total': 1, 'train_avg_loss': 0.863057}}
+2026-12-01 15:53:33,180 (client:495) INFO: {'Role': 'Client #6', 'Round': 4, 'Results_raw': {'train_loss': 1.156, 'train_total': 1, 'train_avg_loss': 1.156}}
+2026-12-01 15:53:33,242 (server:527) INFO: ----------- Starting a new training round (Round #5) -------------
+2026-12-01 15:53:33,410 (client:495) INFO: {'Role': 'Client #4', 'Round': 5, 'Results_raw': {'train_loss': 1.88738, 'train_total': 1, 'train_avg_loss': 1.88738}}
+2026-12-01 15:53:33,583 (client:495) INFO: {'Role': 'Client #6', 'Round': 5, 'Results_raw': {'train_loss': 0.798836, 'train_total': 1, 'train_avg_loss': 0.798836}}
+2026-12-01 15:53:33,757 (client:495) INFO: {'Role': 'Client #2', 'Round': 5, 'Results_raw': {'train_loss': 1.551326, 'train_total': 1, 'train_avg_loss': 1.551326}}
+2026-12-01 15:53:33,916 (client:495) INFO: {'Role': 'Client #5', 'Round': 5, 'Results_raw': {'train_loss': 2.376111, 'train_total': 1, 'train_avg_loss': 2.376111}}
+2026-12-01 15:53:34,077 (client:495) INFO: {'Role': 'Client #3', 'Round': 5, 'Results_raw': {'train_loss': 0.783764, 'train_total': 1, 'train_avg_loss': 0.783764}}
+2026-12-01 15:53:34,243 (client:495) INFO: {'Role': 'Client #1', 'Round': 5, 'Results_raw': {'train_loss': 1.599778, 'train_total': 1, 'train_avg_loss': 1.599778}}
+2026-12-01 15:53:34,324 (server:527) INFO: ----------- Starting a new training round (Round #6) -------------
+2026-12-01 15:53:34,497 (client:495) INFO: {'Role': 'Client #6', 'Round': 6, 'Results_raw': {'train_loss': 1.562253, 'train_total': 1, 'train_avg_loss': 1.562253}}
+2026-12-01 15:53:34,653 (client:495) INFO: {'Role': 'Client #5', 'Round': 6, 'Results_raw': {'train_loss': 2.157239, 'train_total': 1, 'train_avg_loss': 2.157239}}
+2026-12-01 15:53:34,817 (client:495) INFO: {'Role': 'Client #4', 'Round': 6, 'Results_raw': {'train_loss': 2.196887, 'train_total': 1, 'train_avg_loss': 2.196887}}
+2026-12-01 15:53:34,980 (client:495) INFO: {'Role': 'Client #3', 'Round': 6, 'Results_raw': {'train_loss': 1.047391, 'train_total': 1, 'train_avg_loss': 1.047391}}
+2026-12-01 15:53:35,152 (client:495) INFO: {'Role': 'Client #2', 'Round': 6, 'Results_raw': {'train_loss': 1.487163, 'train_total': 1, 'train_avg_loss': 1.487163}}
+2026-12-01 15:53:35,321 (client:495) INFO: {'Role': 'Client #1', 'Round': 6, 'Results_raw': {'train_loss': 1.798465, 'train_total': 1, 'train_avg_loss': 1.798465}}
+2026-12-01 15:53:35,396 (server:527) INFO: ----------- Starting a new training round (Round #7) -------------
+2026-12-01 15:53:35,572 (client:495) INFO: {'Role': 'Client #5', 'Round': 7, 'Results_raw': {'train_loss': 0.501703, 'train_total': 1, 'train_avg_loss': 0.501703}}
+2026-12-01 15:53:35,731 (client:495) INFO: {'Role': 'Client #2', 'Round': 7, 'Results_raw': {'train_loss': 1.788484, 'train_total': 1, 'train_avg_loss': 1.788484}}
+2026-12-01 15:53:35,890 (client:495) INFO: {'Role': 'Client #3', 'Round': 7, 'Results_raw': {'train_loss': 1.175923, 'train_total': 1, 'train_avg_loss': 1.175923}}
+2026-12-01 15:53:36,046 (client:495) INFO: {'Role': 'Client #4', 'Round': 7, 'Results_raw': {'train_loss': 1.226162, 'train_total': 1, 'train_avg_loss': 1.226162}}
+2026-12-01 15:53:36,207 (client:495) INFO: {'Role': 'Client #6', 'Round': 7, 'Results_raw': {'train_loss': 0.638872, 'train_total': 1, 'train_avg_loss': 0.638872}}
+2026-12-01 15:53:36,365 (client:495) INFO: {'Role': 'Client #1', 'Round': 7, 'Results_raw': {'train_loss': 0.949075, 'train_total': 1, 'train_avg_loss': 0.949075}}
+2026-12-01 15:53:36,439 (server:527) INFO: ----------- Starting a new training round (Round #8) -------------
+2026-12-01 15:53:36,628 (client:495) INFO: {'Role': 'Client #4', 'Round': 8, 'Results_raw': {'train_loss': 2.006814, 'train_total': 1, 'train_avg_loss': 2.006814}}
+2026-12-01 15:53:36,788 (client:495) INFO: {'Role': 'Client #5', 'Round': 8, 'Results_raw': {'train_loss': 0.688906, 'train_total': 1, 'train_avg_loss': 0.688906}}
+2026-12-01 15:53:36,949 (client:495) INFO: {'Role': 'Client #6', 'Round': 8, 'Results_raw': {'train_loss': 1.35927, 'train_total': 1, 'train_avg_loss': 1.35927}}
+2026-12-01 15:53:37,113 (client:495) INFO: {'Role': 'Client #3', 'Round': 8, 'Results_raw': {'train_loss': 1.363928, 'train_total': 1, 'train_avg_loss': 1.363928}}
+2026-12-01 15:53:37,281 (client:495) INFO: {'Role': 'Client #1', 'Round': 8, 'Results_raw': {'train_loss': 0.737982, 'train_total': 1, 'train_avg_loss': 0.737982}}
+2026-12-01 15:53:37,457 (client:495) INFO: {'Role': 'Client #2', 'Round': 8, 'Results_raw': {'train_loss': 1.203622, 'train_total': 1, 'train_avg_loss': 1.203622}}
+2026-12-01 15:53:37,540 (server:527) INFO: ----------- Starting a new training round (Round #9) -------------
+2026-12-01 15:53:37,715 (client:495) INFO: {'Role': 'Client #1', 'Round': 9, 'Results_raw': {'train_loss': 2.365071, 'train_total': 1, 'train_avg_loss': 2.365071}}
+2026-12-01 15:53:37,878 (client:495) INFO: {'Role': 'Client #2', 'Round': 9, 'Results_raw': {'train_loss': 1.011796, 'train_total': 1, 'train_avg_loss': 1.011796}}
+2026-12-01 15:53:38,051 (client:495) INFO: {'Role': 'Client #5', 'Round': 9, 'Results_raw': {'train_loss': 1.565432, 'train_total': 1, 'train_avg_loss': 1.565432}}
+2026-12-01 15:53:38,215 (client:495) INFO: {'Role': 'Client #6', 'Round': 9, 'Results_raw': {'train_loss': 0.828455, 'train_total': 1, 'train_avg_loss': 0.828455}}
+2026-12-01 15:53:38,375 (client:495) INFO: {'Role': 'Client #3', 'Round': 9, 'Results_raw': {'train_loss': 0.62788, 'train_total': 1, 'train_avg_loss': 0.62788}}
+2026-12-01 15:53:38,534 (client:495) INFO: {'Role': 'Client #4', 'Round': 9, 'Results_raw': {'train_loss': 1.944261, 'train_total': 1, 'train_avg_loss': 1.944261}}
+2026-12-01 15:53:38,618 (server:527) INFO: ----------- Starting a new training round (Round #10) -------------
+2026-12-01 15:53:38,789 (client:495) INFO: {'Role': 'Client #5', 'Round': 10, 'Results_raw': {'train_loss': 0.91248, 'train_total': 1, 'train_avg_loss': 0.91248}}
+2026-12-01 15:53:38,948 (client:495) INFO: {'Role': 'Client #4', 'Round': 10, 'Results_raw': {'train_loss': 0.879185, 'train_total': 1, 'train_avg_loss': 0.879185}}
+2026-12-01 15:53:39,101 (client:495) INFO: {'Role': 'Client #1', 'Round': 10, 'Results_raw': {'train_loss': 2.881223, 'train_total': 1, 'train_avg_loss': 2.881223}}
+2026-12-01 15:53:39,258 (client:495) INFO: {'Role': 'Client #6', 'Round': 10, 'Results_raw': {'train_loss': 0.95819, 'train_total': 1, 'train_avg_loss': 0.95819}}
+2026-12-01 15:53:39,410 (client:495) INFO: {'Role': 'Client #3', 'Round': 10, 'Results_raw': {'train_loss': 1.621113, 'train_total': 1, 'train_avg_loss': 1.621113}}
+2026-12-01 15:53:39,571 (client:495) INFO: {'Role': 'Client #2', 'Round': 10, 'Results_raw': {'train_loss': 1.461673, 'train_total': 1, 'train_avg_loss': 1.461673}}
+2026-12-01 15:53:39,653 (server:527) INFO: ----------- Starting a new training round (Round #11) -------------
+2026-12-01 15:53:39,816 (client:495) INFO: {'Role': 'Client #5', 'Round': 11, 'Results_raw': {'train_loss': 2.03457, 'train_total': 1, 'train_avg_loss': 2.03457}}
+2026-12-01 15:53:39,968 (client:495) INFO: {'Role': 'Client #3', 'Round': 11, 'Results_raw': {'train_loss': 0.268408, 'train_total': 1, 'train_avg_loss': 0.268408}}
+2026-12-01 15:53:40,123 (client:495) INFO: {'Role': 'Client #1', 'Round': 11, 'Results_raw': {'train_loss': 0.947937, 'train_total': 1, 'train_avg_loss': 0.947937}}
+2026-12-01 15:53:40,274 (client:495) INFO: {'Role': 'Client #4', 'Round': 11, 'Results_raw': {'train_loss': 2.624889, 'train_total': 1, 'train_avg_loss': 2.624889}}
+2026-12-01 15:53:40,426 (client:495) INFO: {'Role': 'Client #6', 'Round': 11, 'Results_raw': {'train_loss': 1.142684, 'train_total': 1, 'train_avg_loss': 1.142684}}
+2026-12-01 15:53:40,581 (client:495) INFO: {'Role': 'Client #2', 'Round': 11, 'Results_raw': {'train_loss': 1.45388, 'train_total': 1, 'train_avg_loss': 1.45388}}
+2026-12-01 15:53:40,655 (server:527) INFO: ----------- Starting a new training round (Round #12) -------------
+2026-12-01 15:53:40,747 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:53:40,764 (client:495) INFO: {'Role': 'Client #1', 'Round': 12, 'Results_raw': {'train_loss': 0.0, 'train_total': 0, 'train_avg_loss': 0}}
+2026-12-01 15:53:40,918 (client:495) INFO: {'Role': 'Client #2', 'Round': 12, 'Results_raw': {'train_loss': 1.074354, 'train_total': 1, 'train_avg_loss': 1.074354}}
+2026-12-01 15:53:41,071 (client:495) INFO: {'Role': 'Client #5', 'Round': 12, 'Results_raw': {'train_loss': 2.066964, 'train_total': 1, 'train_avg_loss': 2.066964}}
+2026-12-01 15:53:41,222 (client:495) INFO: {'Role': 'Client #6', 'Round': 12, 'Results_raw': {'train_loss': 1.746303, 'train_total': 1, 'train_avg_loss': 1.746303}}
+2026-12-01 15:53:41,373 (client:495) INFO: {'Role': 'Client #4', 'Round': 12, 'Results_raw': {'train_loss': 1.222221, 'train_total': 1, 'train_avg_loss': 1.222221}}
+2026-12-01 15:53:41,525 (client:495) INFO: {'Role': 'Client #3', 'Round': 12, 'Results_raw': {'train_loss': 1.557205, 'train_total': 1, 'train_avg_loss': 1.557205}}
+2026-12-01 15:53:41,600 (server:527) INFO: ----------- Starting a new training round (Round #13) -------------
+2026-12-01 15:53:41,767 (client:495) INFO: {'Role': 'Client #4', 'Round': 13, 'Results_raw': {'train_loss': 1.038854, 'train_total': 1, 'train_avg_loss': 1.038854}}
+2026-12-01 15:53:41,920 (client:495) INFO: {'Role': 'Client #6', 'Round': 13, 'Results_raw': {'train_loss': 0.641731, 'train_total': 1, 'train_avg_loss': 0.641731}}
+2026-12-01 15:53:42,076 (client:495) INFO: {'Role': 'Client #2', 'Round': 13, 'Results_raw': {'train_loss': 1.501786, 'train_total': 1, 'train_avg_loss': 1.501786}}
+2026-12-01 15:53:42,234 (client:495) INFO: {'Role': 'Client #5', 'Round': 13, 'Results_raw': {'train_loss': 1.591448, 'train_total': 1, 'train_avg_loss': 1.591448}}
+2026-12-01 15:53:42,385 (client:495) INFO: {'Role': 'Client #3', 'Round': 13, 'Results_raw': {'train_loss': 1.599415, 'train_total': 1, 'train_avg_loss': 1.599415}}
+2026-12-01 15:53:42,538 (client:495) INFO: {'Role': 'Client #1', 'Round': 13, 'Results_raw': {'train_loss': 0.582812, 'train_total': 1, 'train_avg_loss': 0.582812}}
+2026-12-01 15:53:42,611 (server:527) INFO: ----------- Starting a new training round (Round #14) -------------
+2026-12-01 15:53:42,772 (client:495) INFO: {'Role': 'Client #1', 'Round': 14, 'Results_raw': {'train_loss': 0.943844, 'train_total': 1, 'train_avg_loss': 0.943844}}
+2026-12-01 15:53:42,924 (client:495) INFO: {'Role': 'Client #5', 'Round': 14, 'Results_raw': {'train_loss': 0.76815, 'train_total': 1, 'train_avg_loss': 0.76815}}
+2026-12-01 15:53:43,078 (client:495) INFO: {'Role': 'Client #6', 'Round': 14, 'Results_raw': {'train_loss': 1.253632, 'train_total': 1, 'train_avg_loss': 1.253632}}
+2026-12-01 15:53:43,230 (client:495) INFO: {'Role': 'Client #4', 'Round': 14, 'Results_raw': {'train_loss': 0.851477, 'train_total': 1, 'train_avg_loss': 0.851477}}
+2026-12-01 15:53:43,382 (client:495) INFO: {'Role': 'Client #3', 'Round': 14, 'Results_raw': {'train_loss': 0.431597, 'train_total': 1, 'train_avg_loss': 0.431597}}
+2026-12-01 15:53:43,537 (client:495) INFO: {'Role': 'Client #2', 'Round': 14, 'Results_raw': {'train_loss': 1.783442, 'train_total': 1, 'train_avg_loss': 1.783442}}
+2026-12-01 15:53:43,612 (server:527) INFO: ----------- Starting a new training round (Round #15) -------------
+2026-12-01 15:53:43,776 (client:495) INFO: {'Role': 'Client #3', 'Round': 15, 'Results_raw': {'train_loss': 1.304211, 'train_total': 1, 'train_avg_loss': 1.304211}}
+2026-12-01 15:53:43,932 (client:495) INFO: {'Role': 'Client #2', 'Round': 15, 'Results_raw': {'train_loss': 1.863273, 'train_total': 1, 'train_avg_loss': 1.863273}}
+2026-12-01 15:53:44,091 (client:495) INFO: {'Role': 'Client #6', 'Round': 15, 'Results_raw': {'train_loss': 1.544447, 'train_total': 1, 'train_avg_loss': 1.544447}}
+2026-12-01 15:53:44,242 (client:495) INFO: {'Role': 'Client #4', 'Round': 15, 'Results_raw': {'train_loss': 0.758611, 'train_total': 1, 'train_avg_loss': 0.758611}}
+2026-12-01 15:53:44,394 (client:495) INFO: {'Role': 'Client #5', 'Round': 15, 'Results_raw': {'train_loss': 2.131452, 'train_total': 1, 'train_avg_loss': 2.131452}}
+2026-12-01 15:53:44,545 (client:495) INFO: {'Role': 'Client #1', 'Round': 15, 'Results_raw': {'train_loss': 1.473865, 'train_total': 1, 'train_avg_loss': 1.473865}}
+2026-12-01 15:53:44,621 (server:527) INFO: ----------- Starting a new training round (Round #16) -------------
+2026-12-01 15:53:44,786 (client:495) INFO: {'Role': 'Client #5', 'Round': 16, 'Results_raw': {'train_loss': 1.102513, 'train_total': 1, 'train_avg_loss': 1.102513}}
+2026-12-01 15:53:44,943 (client:495) INFO: {'Role': 'Client #2', 'Round': 16, 'Results_raw': {'train_loss': 1.128702, 'train_total': 1, 'train_avg_loss': 1.128702}}
+2026-12-01 15:53:45,098 (client:495) INFO: {'Role': 'Client #3', 'Round': 16, 'Results_raw': {'train_loss': 0.894897, 'train_total': 1, 'train_avg_loss': 0.894897}}
+2026-12-01 15:53:45,250 (client:495) INFO: {'Role': 'Client #4', 'Round': 16, 'Results_raw': {'train_loss': 1.314841, 'train_total': 1, 'train_avg_loss': 1.314841}}
+2026-12-01 15:53:45,399 (client:495) INFO: {'Role': 'Client #1', 'Round': 16, 'Results_raw': {'train_loss': 0.975887, 'train_total': 1, 'train_avg_loss': 0.975887}}
+2026-12-01 15:53:45,552 (client:495) INFO: {'Role': 'Client #6', 'Round': 16, 'Results_raw': {'train_loss': 1.052808, 'train_total': 1, 'train_avg_loss': 1.052808}}
+2026-12-01 15:53:45,626 (server:527) INFO: ----------- Starting a new training round (Round #17) -------------
+2026-12-01 15:53:45,790 (client:495) INFO: {'Role': 'Client #2', 'Round': 17, 'Results_raw': {'train_loss': 0.526768, 'train_total': 1, 'train_avg_loss': 0.526768}}
+2026-12-01 15:53:45,940 (client:495) INFO: {'Role': 'Client #4', 'Round': 17, 'Results_raw': {'train_loss': 0.761083, 'train_total': 1, 'train_avg_loss': 0.761083}}
+2026-12-01 15:53:46,091 (client:495) INFO: {'Role': 'Client #6', 'Round': 17, 'Results_raw': {'train_loss': 1.134484, 'train_total': 1, 'train_avg_loss': 1.134484}}
+2026-12-01 15:53:46,252 (client:495) INFO: {'Role': 'Client #3', 'Round': 17, 'Results_raw': {'train_loss': 0.818216, 'train_total': 1, 'train_avg_loss': 0.818216}}
+2026-12-01 15:53:46,411 (client:495) INFO: {'Role': 'Client #5', 'Round': 17, 'Results_raw': {'train_loss': 1.598275, 'train_total': 1, 'train_avg_loss': 1.598275}}
+2026-12-01 15:53:46,561 (client:495) INFO: {'Role': 'Client #1', 'Round': 17, 'Results_raw': {'train_loss': 1.469384, 'train_total': 1, 'train_avg_loss': 1.469384}}
+2026-12-01 15:53:46,635 (server:527) INFO: ----------- Starting a new training round (Round #18) -------------
+2026-12-01 15:53:46,796 (client:495) INFO: {'Role': 'Client #6', 'Round': 18, 'Results_raw': {'train_loss': 1.101741, 'train_total': 1, 'train_avg_loss': 1.101741}}
+2026-12-01 15:53:46,946 (client:495) INFO: {'Role': 'Client #4', 'Round': 18, 'Results_raw': {'train_loss': 0.953813, 'train_total': 1, 'train_avg_loss': 0.953813}}
+2026-12-01 15:53:47,098 (client:495) INFO: {'Role': 'Client #5', 'Round': 18, 'Results_raw': {'train_loss': 1.046151, 'train_total': 1, 'train_avg_loss': 1.046151}}
+2026-12-01 15:53:47,252 (client:495) INFO: {'Role': 'Client #3', 'Round': 18, 'Results_raw': {'train_loss': 0.954942, 'train_total': 1, 'train_avg_loss': 0.954942}}
+2026-12-01 15:53:47,407 (client:495) INFO: {'Role': 'Client #2', 'Round': 18, 'Results_raw': {'train_loss': 0.819584, 'train_total': 1, 'train_avg_loss': 0.819584}}
+2026-12-01 15:53:47,557 (client:495) INFO: {'Role': 'Client #1', 'Round': 18, 'Results_raw': {'train_loss': 0.751787, 'train_total': 1, 'train_avg_loss': 0.751787}}
+2026-12-01 15:53:47,632 (server:527) INFO: ----------- Starting a new training round (Round #19) -------------
+2026-12-01 15:53:47,791 (client:495) INFO: {'Role': 'Client #1', 'Round': 19, 'Results_raw': {'train_loss': 1.710204, 'train_total': 1, 'train_avg_loss': 1.710204}}
+2026-12-01 15:53:47,943 (client:495) INFO: {'Role': 'Client #2', 'Round': 19, 'Results_raw': {'train_loss': 1.235071, 'train_total': 1, 'train_avg_loss': 1.235071}}
+2026-12-01 15:53:48,093 (client:495) INFO: {'Role': 'Client #4', 'Round': 19, 'Results_raw': {'train_loss': 2.953737, 'train_total': 1, 'train_avg_loss': 2.953737}}
+2026-12-01 15:53:48,251 (client:495) INFO: {'Role': 'Client #3', 'Round': 19, 'Results_raw': {'train_loss': 1.017484, 'train_total': 1, 'train_avg_loss': 1.017484}}
+2026-12-01 15:53:48,402 (client:495) INFO: {'Role': 'Client #5', 'Round': 19, 'Results_raw': {'train_loss': 1.393619, 'train_total': 1, 'train_avg_loss': 1.393619}}
+2026-12-01 15:53:48,564 (client:495) INFO: {'Role': 'Client #6', 'Round': 19, 'Results_raw': {'train_loss': 1.026148, 'train_total': 1, 'train_avg_loss': 1.026148}}
+2026-12-01 15:53:48,639 (server:527) INFO: ----------- Starting a new training round (Round #20) -------------
+2026-12-01 15:53:48,805 (client:495) INFO: {'Role': 'Client #2', 'Round': 20, 'Results_raw': {'train_loss': 1.360901, 'train_total': 1, 'train_avg_loss': 1.360901}}
+2026-12-01 15:53:48,955 (client:495) INFO: {'Role': 'Client #1', 'Round': 20, 'Results_raw': {'train_loss': 0.804984, 'train_total': 1, 'train_avg_loss': 0.804984}}
+2026-12-01 15:53:49,107 (client:495) INFO: {'Role': 'Client #3', 'Round': 20, 'Results_raw': {'train_loss': 1.601638, 'train_total': 1, 'train_avg_loss': 1.601638}}
+2026-12-01 15:53:49,260 (client:495) INFO: {'Role': 'Client #6', 'Round': 20, 'Results_raw': {'train_loss': 0.576782, 'train_total': 1, 'train_avg_loss': 0.576782}}
+2026-12-01 15:53:49,413 (client:495) INFO: {'Role': 'Client #5', 'Round': 20, 'Results_raw': {'train_loss': 0.613642, 'train_total': 1, 'train_avg_loss': 0.613642}}
+2026-12-01 15:53:49,565 (client:495) INFO: {'Role': 'Client #4', 'Round': 20, 'Results_raw': {'train_loss': 1.408809, 'train_total': 1, 'train_avg_loss': 1.408809}}
+2026-12-01 15:53:49,639 (server:527) INFO: ----------- Starting a new training round (Round #21) -------------
+2026-12-01 15:53:49,802 (client:495) INFO: {'Role': 'Client #3', 'Round': 21, 'Results_raw': {'train_loss': 1.448254, 'train_total': 1, 'train_avg_loss': 1.448254}}
+2026-12-01 15:53:49,954 (client:495) INFO: {'Role': 'Client #4', 'Round': 21, 'Results_raw': {'train_loss': 1.005799, 'train_total': 1, 'train_avg_loss': 1.005799}}
+2026-12-01 15:53:50,112 (client:495) INFO: {'Role': 'Client #2', 'Round': 21, 'Results_raw': {'train_loss': 0.276527, 'train_total': 1, 'train_avg_loss': 0.276527}}
+2026-12-01 15:53:50,263 (client:495) INFO: {'Role': 'Client #6', 'Round': 21, 'Results_raw': {'train_loss': 0.818887, 'train_total': 1, 'train_avg_loss': 0.818887}}
+2026-12-01 15:53:50,416 (client:495) INFO: {'Role': 'Client #5', 'Round': 21, 'Results_raw': {'train_loss': 2.020378, 'train_total': 1, 'train_avg_loss': 2.020378}}
+2026-12-01 15:53:50,570 (client:495) INFO: {'Role': 'Client #1', 'Round': 21, 'Results_raw': {'train_loss': 1.244392, 'train_total': 1, 'train_avg_loss': 1.244392}}
+2026-12-01 15:53:50,652 (server:527) INFO: ----------- Starting a new training round (Round #22) -------------
+2026-12-01 15:53:50,817 (client:495) INFO: {'Role': 'Client #6', 'Round': 22, 'Results_raw': {'train_loss': 1.875958, 'train_total': 1, 'train_avg_loss': 1.875958}}
+2026-12-01 15:53:50,968 (client:495) INFO: {'Role': 'Client #1', 'Round': 22, 'Results_raw': {'train_loss': 0.370256, 'train_total': 1, 'train_avg_loss': 0.370256}}
+2026-12-01 15:53:51,130 (client:495) INFO: {'Role': 'Client #4', 'Round': 22, 'Results_raw': {'train_loss': 1.775533, 'train_total': 1, 'train_avg_loss': 1.775533}}
+2026-12-01 15:53:51,294 (client:495) INFO: {'Role': 'Client #2', 'Round': 22, 'Results_raw': {'train_loss': 2.021569, 'train_total': 1, 'train_avg_loss': 2.021569}}
+2026-12-01 15:53:51,447 (client:495) INFO: {'Role': 'Client #3', 'Round': 22, 'Results_raw': {'train_loss': 1.71183, 'train_total': 1, 'train_avg_loss': 1.71183}}
+2026-12-01 15:53:51,598 (client:495) INFO: {'Role': 'Client #5', 'Round': 22, 'Results_raw': {'train_loss': 1.857663, 'train_total': 1, 'train_avg_loss': 1.857663}}
+2026-12-01 15:53:51,673 (server:527) INFO: ----------- Starting a new training round (Round #23) -------------
+2026-12-01 15:53:51,837 (client:495) INFO: {'Role': 'Client #6', 'Round': 23, 'Results_raw': {'train_loss': 1.5493, 'train_total': 1, 'train_avg_loss': 1.5493}}
+2026-12-01 15:53:51,993 (client:495) INFO: {'Role': 'Client #2', 'Round': 23, 'Results_raw': {'train_loss': 1.92513, 'train_total': 1, 'train_avg_loss': 1.92513}}
+2026-12-01 15:53:52,148 (client:495) INFO: {'Role': 'Client #5', 'Round': 23, 'Results_raw': {'train_loss': 0.942745, 'train_total': 1, 'train_avg_loss': 0.942745}}
+2026-12-01 15:53:52,308 (client:495) INFO: {'Role': 'Client #3', 'Round': 23, 'Results_raw': {'train_loss': 0.967875, 'train_total': 1, 'train_avg_loss': 0.967875}}
+2026-12-01 15:53:52,459 (client:495) INFO: {'Role': 'Client #1', 'Round': 23, 'Results_raw': {'train_loss': 1.041101, 'train_total': 1, 'train_avg_loss': 1.041101}}
+2026-12-01 15:53:52,612 (client:495) INFO: {'Role': 'Client #4', 'Round': 23, 'Results_raw': {'train_loss': 1.551677, 'train_total': 1, 'train_avg_loss': 1.551677}}
+2026-12-01 15:53:52,687 (server:527) INFO: ----------- Starting a new training round (Round #24) -------------
+2026-12-01 15:53:52,855 (client:495) INFO: {'Role': 'Client #2', 'Round': 24, 'Results_raw': {'train_loss': 0.824759, 'train_total': 1, 'train_avg_loss': 0.824759}}
+2026-12-01 15:53:53,019 (client:495) INFO: {'Role': 'Client #3', 'Round': 24, 'Results_raw': {'train_loss': 1.696816, 'train_total': 1, 'train_avg_loss': 1.696816}}
+2026-12-01 15:53:53,174 (client:495) INFO: {'Role': 'Client #5', 'Round': 24, 'Results_raw': {'train_loss': 1.808753, 'train_total': 1, 'train_avg_loss': 1.808753}}
+2026-12-01 15:53:53,322 (client:495) INFO: {'Role': 'Client #4', 'Round': 24, 'Results_raw': {'train_loss': 0.927247, 'train_total': 1, 'train_avg_loss': 0.927247}}
+2026-12-01 15:53:53,473 (client:495) INFO: {'Role': 'Client #1', 'Round': 24, 'Results_raw': {'train_loss': 1.115921, 'train_total': 1, 'train_avg_loss': 1.115921}}
+2026-12-01 15:53:53,625 (client:495) INFO: {'Role': 'Client #6', 'Round': 24, 'Results_raw': {'train_loss': 0.76635, 'train_total': 1, 'train_avg_loss': 0.76635}}
+2026-12-01 15:53:53,699 (server:527) INFO: ----------- Starting a new training round (Round #25) -------------
+2026-12-01 15:53:53,857 (client:495) INFO: {'Role': 'Client #4', 'Round': 25, 'Results_raw': {'train_loss': 0.896067, 'train_total': 1, 'train_avg_loss': 0.896067}}
+2026-12-01 15:53:54,009 (client:495) INFO: {'Role': 'Client #6', 'Round': 25, 'Results_raw': {'train_loss': 0.787747, 'train_total': 1, 'train_avg_loss': 0.787747}}
+2026-12-01 15:53:54,162 (client:495) INFO: {'Role': 'Client #5', 'Round': 25, 'Results_raw': {'train_loss': 1.338863, 'train_total': 1, 'train_avg_loss': 1.338863}}
+2026-12-01 15:53:54,326 (client:495) INFO: {'Role': 'Client #2', 'Round': 25, 'Results_raw': {'train_loss': 0.659535, 'train_total': 1, 'train_avg_loss': 0.659535}}
+2026-12-01 15:53:54,487 (client:495) INFO: {'Role': 'Client #3', 'Round': 25, 'Results_raw': {'train_loss': 1.335857, 'train_total': 1, 'train_avg_loss': 1.335857}}
+2026-12-01 15:53:54,638 (client:495) INFO: {'Role': 'Client #1', 'Round': 25, 'Results_raw': {'train_loss': 1.211317, 'train_total': 1, 'train_avg_loss': 1.211317}}
+2026-12-01 15:53:54,712 (server:527) INFO: ----------- Starting a new training round (Round #26) -------------
+2026-12-01 15:53:54,872 (client:495) INFO: {'Role': 'Client #3', 'Round': 26, 'Results_raw': {'train_loss': 0.209622, 'train_total': 1, 'train_avg_loss': 0.209622}}
+2026-12-01 15:53:55,027 (client:495) INFO: {'Role': 'Client #4', 'Round': 26, 'Results_raw': {'train_loss': 1.908858, 'train_total': 1, 'train_avg_loss': 1.908858}}
+2026-12-01 15:53:55,190 (client:495) INFO: {'Role': 'Client #5', 'Round': 26, 'Results_raw': {'train_loss': 1.218185, 'train_total': 1, 'train_avg_loss': 1.218185}}
+2026-12-01 15:53:55,350 (client:495) INFO: {'Role': 'Client #2', 'Round': 26, 'Results_raw': {'train_loss': 1.160067, 'train_total': 1, 'train_avg_loss': 1.160067}}
+2026-12-01 15:53:55,502 (client:495) INFO: {'Role': 'Client #6', 'Round': 26, 'Results_raw': {'train_loss': 1.542958, 'train_total': 1, 'train_avg_loss': 1.542958}}
+2026-12-01 15:53:55,654 (client:495) INFO: {'Role': 'Client #1', 'Round': 26, 'Results_raw': {'train_loss': 1.463632, 'train_total': 1, 'train_avg_loss': 1.463632}}
+2026-12-01 15:53:55,729 (server:527) INFO: ----------- Starting a new training round (Round #27) -------------
+2026-12-01 15:53:55,895 (client:495) INFO: {'Role': 'Client #6', 'Round': 27, 'Results_raw': {'train_loss': 0.454552, 'train_total': 1, 'train_avg_loss': 0.454552}}
+2026-12-01 15:53:56,044 (client:495) INFO: {'Role': 'Client #1', 'Round': 27, 'Results_raw': {'train_loss': 1.451036, 'train_total': 1, 'train_avg_loss': 1.451036}}
+2026-12-01 15:53:56,195 (client:495) INFO: {'Role': 'Client #5', 'Round': 27, 'Results_raw': {'train_loss': 0.707931, 'train_total': 1, 'train_avg_loss': 0.707931}}
+2026-12-01 15:53:56,346 (client:495) INFO: {'Role': 'Client #3', 'Round': 27, 'Results_raw': {'train_loss': 2.126409, 'train_total': 1, 'train_avg_loss': 2.126409}}
+2026-12-01 15:53:56,496 (client:495) INFO: {'Role': 'Client #4', 'Round': 27, 'Results_raw': {'train_loss': 0.977826, 'train_total': 1, 'train_avg_loss': 0.977826}}
+2026-12-01 15:53:56,651 (client:495) INFO: {'Role': 'Client #2', 'Round': 27, 'Results_raw': {'train_loss': 1.048795, 'train_total': 1, 'train_avg_loss': 1.048795}}
+2026-12-01 15:53:56,725 (server:527) INFO: ----------- Starting a new training round (Round #28) -------------
+2026-12-01 15:53:56,889 (client:495) INFO: {'Role': 'Client #5', 'Round': 28, 'Results_raw': {'train_loss': 1.204566, 'train_total': 1, 'train_avg_loss': 1.204566}}
+2026-12-01 15:53:57,039 (client:495) INFO: {'Role': 'Client #6', 'Round': 28, 'Results_raw': {'train_loss': 1.47017, 'train_total': 1, 'train_avg_loss': 1.47017}}
+2026-12-01 15:53:57,193 (client:495) INFO: {'Role': 'Client #2', 'Round': 28, 'Results_raw': {'train_loss': 1.965664, 'train_total': 1, 'train_avg_loss': 1.965664}}
+2026-12-01 15:53:57,276 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:53:57,296 (client:495) INFO: {'Role': 'Client #3', 'Round': 28, 'Results_raw': {'train_loss': 0.0, 'train_total': 0, 'train_avg_loss': 0}}
+2026-12-01 15:53:57,460 (client:495) INFO: {'Role': 'Client #4', 'Round': 28, 'Results_raw': {'train_loss': 1.325638, 'train_total': 1, 'train_avg_loss': 1.325638}}
+2026-12-01 15:53:57,607 (client:495) INFO: {'Role': 'Client #1', 'Round': 28, 'Results_raw': {'train_loss': 1.251702, 'train_total': 1, 'train_avg_loss': 1.251702}}
+2026-12-01 15:53:57,678 (server:527) INFO: ----------- Starting a new training round (Round #29) -------------
+2026-12-01 15:53:57,757 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:53:57,771 (client:495) INFO: {'Role': 'Client #1', 'Round': 29, 'Results_raw': {'train_loss': 0.0, 'train_total': 0, 'train_avg_loss': 0}}
+2026-12-01 15:53:57,915 (client:495) INFO: {'Role': 'Client #6', 'Round': 29, 'Results_raw': {'train_loss': 1.960829, 'train_total': 1, 'train_avg_loss': 1.960829}}
+2026-12-01 15:53:58,059 (client:495) INFO: {'Role': 'Client #5', 'Round': 29, 'Results_raw': {'train_loss': 0.796688, 'train_total': 1, 'train_avg_loss': 0.796688}}
+2026-12-01 15:53:58,202 (client:495) INFO: {'Role': 'Client #3', 'Round': 29, 'Results_raw': {'train_loss': 0.935399, 'train_total': 1, 'train_avg_loss': 0.935399}}
+2026-12-01 15:53:58,343 (client:495) INFO: {'Role': 'Client #4', 'Round': 29, 'Results_raw': {'train_loss': 1.588438, 'train_total': 1, 'train_avg_loss': 1.588438}}
+2026-12-01 15:53:58,489 (client:495) INFO: {'Role': 'Client #2', 'Round': 29, 'Results_raw': {'train_loss': 1.549108, 'train_total': 1, 'train_avg_loss': 1.549108}}
+2026-12-01 15:53:58,551 (server:527) INFO: ----------- Starting a new training round (Round #30) -------------
+2026-12-01 15:53:58,706 (client:495) INFO: {'Role': 'Client #3', 'Round': 30, 'Results_raw': {'train_loss': 1.123059, 'train_total': 1, 'train_avg_loss': 1.123059}}
+2026-12-01 15:53:58,843 (client:495) INFO: {'Role': 'Client #6', 'Round': 30, 'Results_raw': {'train_loss': 0.959875, 'train_total': 1, 'train_avg_loss': 0.959875}}
+2026-12-01 15:53:58,978 (client:495) INFO: {'Role': 'Client #4', 'Round': 30, 'Results_raw': {'train_loss': 1.824678, 'train_total': 1, 'train_avg_loss': 1.824678}}
+2026-12-01 15:53:59,115 (client:495) INFO: {'Role': 'Client #1', 'Round': 30, 'Results_raw': {'train_loss': 1.560135, 'train_total': 1, 'train_avg_loss': 1.560135}}
+2026-12-01 15:53:59,252 (client:495) INFO: {'Role': 'Client #5', 'Round': 30, 'Results_raw': {'train_loss': 1.029673, 'train_total': 1, 'train_avg_loss': 1.029673}}
+2026-12-01 15:53:59,389 (client:495) INFO: {'Role': 'Client #2', 'Round': 30, 'Results_raw': {'train_loss': 1.17739, 'train_total': 1, 'train_avg_loss': 1.17739}}
+2026-12-01 15:53:59,450 (server:527) INFO: ----------- Starting a new training round (Round #31) -------------
+2026-12-01 15:53:59,600 (client:495) INFO: {'Role': 'Client #6', 'Round': 31, 'Results_raw': {'train_loss': 0.598239, 'train_total': 1, 'train_avg_loss': 0.598239}}
+2026-12-01 15:53:59,740 (client:495) INFO: {'Role': 'Client #3', 'Round': 31, 'Results_raw': {'train_loss': 1.813964, 'train_total': 1, 'train_avg_loss': 1.813964}}
+2026-12-01 15:53:59,874 (client:495) INFO: {'Role': 'Client #4', 'Round': 31, 'Results_raw': {'train_loss': 0.941099, 'train_total': 1, 'train_avg_loss': 0.941099}}
+2026-12-01 15:54:00,011 (client:495) INFO: {'Role': 'Client #5', 'Round': 31, 'Results_raw': {'train_loss': 1.642356, 'train_total': 1, 'train_avg_loss': 1.642356}}
+2026-12-01 15:54:00,150 (client:495) INFO: {'Role': 'Client #2', 'Round': 31, 'Results_raw': {'train_loss': 0.627038, 'train_total': 1, 'train_avg_loss': 0.627038}}
+2026-12-01 15:54:00,283 (client:495) INFO: {'Role': 'Client #1', 'Round': 31, 'Results_raw': {'train_loss': 1.452368, 'train_total': 1, 'train_avg_loss': 1.452368}}
+2026-12-01 15:54:00,345 (server:527) INFO: ----------- Starting a new training round (Round #32) -------------
+2026-12-01 15:54:00,490 (client:495) INFO: {'Role': 'Client #5', 'Round': 32, 'Results_raw': {'train_loss': 1.381371, 'train_total': 1, 'train_avg_loss': 1.381371}}
+2026-12-01 15:54:00,624 (client:495) INFO: {'Role': 'Client #4', 'Round': 32, 'Results_raw': {'train_loss': 1.935701, 'train_total': 1, 'train_avg_loss': 1.935701}}
+2026-12-01 15:54:00,763 (client:495) INFO: {'Role': 'Client #2', 'Round': 32, 'Results_raw': {'train_loss': 0.68481, 'train_total': 1, 'train_avg_loss': 0.68481}}
+2026-12-01 15:54:00,898 (client:495) INFO: {'Role': 'Client #6', 'Round': 32, 'Results_raw': {'train_loss': 0.864393, 'train_total': 1, 'train_avg_loss': 0.864393}}
+2026-12-01 15:54:01,034 (client:495) INFO: {'Role': 'Client #1', 'Round': 32, 'Results_raw': {'train_loss': 1.857885, 'train_total': 1, 'train_avg_loss': 1.857885}}
+2026-12-01 15:54:01,172 (client:495) INFO: {'Role': 'Client #3', 'Round': 32, 'Results_raw': {'train_loss': 0.882178, 'train_total': 1, 'train_avg_loss': 0.882178}}
+2026-12-01 15:54:01,234 (server:527) INFO: ----------- Starting a new training round (Round #33) -------------
+2026-12-01 15:54:01,377 (client:495) INFO: {'Role': 'Client #6', 'Round': 33, 'Results_raw': {'train_loss': 1.643685, 'train_total': 1, 'train_avg_loss': 1.643685}}
+2026-12-01 15:54:01,516 (client:495) INFO: {'Role': 'Client #2', 'Round': 33, 'Results_raw': {'train_loss': 1.36578, 'train_total': 1, 'train_avg_loss': 1.36578}}
+2026-12-01 15:54:01,651 (client:495) INFO: {'Role': 'Client #1', 'Round': 33, 'Results_raw': {'train_loss': 0.584894, 'train_total': 1, 'train_avg_loss': 0.584894}}
+2026-12-01 15:54:01,791 (client:495) INFO: {'Role': 'Client #4', 'Round': 33, 'Results_raw': {'train_loss': 2.051168, 'train_total': 1, 'train_avg_loss': 2.051168}}
+2026-12-01 15:54:01,946 (client:495) INFO: {'Role': 'Client #3', 'Round': 33, 'Results_raw': {'train_loss': 1.287789, 'train_total': 1, 'train_avg_loss': 1.287789}}
+2026-12-01 15:54:02,101 (client:495) INFO: {'Role': 'Client #5', 'Round': 33, 'Results_raw': {'train_loss': 1.470834, 'train_total': 1, 'train_avg_loss': 1.470834}}
+2026-12-01 15:54:02,175 (server:527) INFO: ----------- Starting a new training round (Round #34) -------------
+2026-12-01 15:54:02,338 (client:495) INFO: {'Role': 'Client #3', 'Round': 34, 'Results_raw': {'train_loss': 2.383377, 'train_total': 1, 'train_avg_loss': 2.383377}}
+2026-12-01 15:54:02,488 (client:495) INFO: {'Role': 'Client #6', 'Round': 34, 'Results_raw': {'train_loss': 1.503796, 'train_total': 1, 'train_avg_loss': 1.503796}}
+2026-12-01 15:54:02,638 (client:495) INFO: {'Role': 'Client #4', 'Round': 34, 'Results_raw': {'train_loss': 0.836137, 'train_total': 1, 'train_avg_loss': 0.836137}}
+2026-12-01 15:54:02,788 (client:495) INFO: {'Role': 'Client #1', 'Round': 34, 'Results_raw': {'train_loss': 0.467223, 'train_total': 1, 'train_avg_loss': 0.467223}}
+2026-12-01 15:54:02,945 (client:495) INFO: {'Role': 'Client #2', 'Round': 34, 'Results_raw': {'train_loss': 1.419082, 'train_total': 1, 'train_avg_loss': 1.419082}}
+2026-12-01 15:54:03,100 (client:495) INFO: {'Role': 'Client #5', 'Round': 34, 'Results_raw': {'train_loss': 1.434588, 'train_total': 1, 'train_avg_loss': 1.434588}}
+2026-12-01 15:54:03,178 (server:527) INFO: ----------- Starting a new training round (Round #35) -------------
+2026-12-01 15:54:03,345 (client:495) INFO: {'Role': 'Client #2', 'Round': 35, 'Results_raw': {'train_loss': 0.677918, 'train_total': 1, 'train_avg_loss': 0.677918}}
+2026-12-01 15:54:03,496 (client:495) INFO: {'Role': 'Client #3', 'Round': 35, 'Results_raw': {'train_loss': 1.761715, 'train_total': 1, 'train_avg_loss': 1.761715}}
+2026-12-01 15:54:03,645 (client:495) INFO: {'Role': 'Client #1', 'Round': 35, 'Results_raw': {'train_loss': 1.290719, 'train_total': 1, 'train_avg_loss': 1.290719}}
+2026-12-01 15:54:03,797 (client:495) INFO: {'Role': 'Client #4', 'Round': 35, 'Results_raw': {'train_loss': 1.701417, 'train_total': 1, 'train_avg_loss': 1.701417}}
+2026-12-01 15:54:03,955 (client:495) INFO: {'Role': 'Client #6', 'Round': 35, 'Results_raw': {'train_loss': 1.300668, 'train_total': 1, 'train_avg_loss': 1.300668}}
+2026-12-01 15:54:04,111 (client:495) INFO: {'Role': 'Client #5', 'Round': 35, 'Results_raw': {'train_loss': 1.203479, 'train_total': 1, 'train_avg_loss': 1.203479}}
+2026-12-01 15:54:04,192 (server:527) INFO: ----------- Starting a new training round (Round #36) -------------
+2026-12-01 15:54:04,353 (client:495) INFO: {'Role': 'Client #1', 'Round': 36, 'Results_raw': {'train_loss': 0.655478, 'train_total': 1, 'train_avg_loss': 0.655478}}
+2026-12-01 15:54:04,504 (client:495) INFO: {'Role': 'Client #5', 'Round': 36, 'Results_raw': {'train_loss': 2.219687, 'train_total': 1, 'train_avg_loss': 2.219687}}
+2026-12-01 15:54:04,659 (client:495) INFO: {'Role': 'Client #2', 'Round': 36, 'Results_raw': {'train_loss': 1.24064, 'train_total': 1, 'train_avg_loss': 1.24064}}
+2026-12-01 15:54:04,817 (client:495) INFO: {'Role': 'Client #6', 'Round': 36, 'Results_raw': {'train_loss': 2.160038, 'train_total': 1, 'train_avg_loss': 2.160038}}
+2026-12-01 15:54:04,967 (client:495) INFO: {'Role': 'Client #4', 'Round': 36, 'Results_raw': {'train_loss': 0.944979, 'train_total': 1, 'train_avg_loss': 0.944979}}
+2026-12-01 15:54:05,123 (client:495) INFO: {'Role': 'Client #3', 'Round': 36, 'Results_raw': {'train_loss': 0.12676, 'train_total': 1, 'train_avg_loss': 0.12676}}
+2026-12-01 15:54:05,198 (server:527) INFO: ----------- Starting a new training round (Round #37) -------------
+2026-12-01 15:54:05,358 (client:495) INFO: {'Role': 'Client #6', 'Round': 37, 'Results_raw': {'train_loss': 0.812969, 'train_total': 1, 'train_avg_loss': 0.812969}}
+2026-12-01 15:54:05,510 (client:495) INFO: {'Role': 'Client #3', 'Round': 37, 'Results_raw': {'train_loss': 0.345299, 'train_total': 1, 'train_avg_loss': 0.345299}}
+2026-12-01 15:54:05,662 (client:495) INFO: {'Role': 'Client #4', 'Round': 37, 'Results_raw': {'train_loss': 1.138771, 'train_total': 1, 'train_avg_loss': 1.138771}}
+2026-12-01 15:54:05,810 (client:495) INFO: {'Role': 'Client #1', 'Round': 37, 'Results_raw': {'train_loss': 2.264002, 'train_total': 1, 'train_avg_loss': 2.264002}}
+2026-12-01 15:54:05,961 (client:495) INFO: {'Role': 'Client #5', 'Round': 37, 'Results_raw': {'train_loss': 1.526116, 'train_total': 1, 'train_avg_loss': 1.526116}}
+2026-12-01 15:54:06,119 (client:495) INFO: {'Role': 'Client #2', 'Round': 37, 'Results_raw': {'train_loss': 0.876544, 'train_total': 1, 'train_avg_loss': 0.876544}}
+2026-12-01 15:54:06,193 (server:527) INFO: ----------- Starting a new training round (Round #38) -------------
+2026-12-01 15:54:06,365 (client:495) INFO: {'Role': 'Client #2', 'Round': 38, 'Results_raw': {'train_loss': 1.402757, 'train_total': 1, 'train_avg_loss': 1.402757}}
+2026-12-01 15:54:06,516 (client:495) INFO: {'Role': 'Client #1', 'Round': 38, 'Results_raw': {'train_loss': 1.035517, 'train_total': 1, 'train_avg_loss': 1.035517}}
+2026-12-01 15:54:06,666 (client:495) INFO: {'Role': 'Client #4', 'Round': 38, 'Results_raw': {'train_loss': 1.075196, 'train_total': 1, 'train_avg_loss': 1.075196}}
+2026-12-01 15:54:06,818 (client:495) INFO: {'Role': 'Client #6', 'Round': 38, 'Results_raw': {'train_loss': 1.332814, 'train_total': 1, 'train_avg_loss': 1.332814}}
+2026-12-01 15:54:06,971 (client:495) INFO: {'Role': 'Client #5', 'Round': 38, 'Results_raw': {'train_loss': 1.257484, 'train_total': 1, 'train_avg_loss': 1.257484}}
+2026-12-01 15:54:07,123 (client:495) INFO: {'Role': 'Client #3', 'Round': 38, 'Results_raw': {'train_loss': 0.363628, 'train_total': 1, 'train_avg_loss': 0.363628}}
+2026-12-01 15:54:07,198 (server:527) INFO: ----------- Starting a new training round (Round #39) -------------
+2026-12-01 15:54:07,360 (client:495) INFO: {'Role': 'Client #4', 'Round': 39, 'Results_raw': {'train_loss': 1.742838, 'train_total': 1, 'train_avg_loss': 1.742838}}
+2026-12-01 15:54:07,511 (client:495) INFO: {'Role': 'Client #3', 'Round': 39, 'Results_raw': {'train_loss': 0.189918, 'train_total': 1, 'train_avg_loss': 0.189918}}
+2026-12-01 15:54:07,662 (client:495) INFO: {'Role': 'Client #5', 'Round': 39, 'Results_raw': {'train_loss': 1.660145, 'train_total': 1, 'train_avg_loss': 1.660145}}
+2026-12-01 15:54:07,817 (client:495) INFO: {'Role': 'Client #1', 'Round': 39, 'Results_raw': {'train_loss': 0.863655, 'train_total': 1, 'train_avg_loss': 0.863655}}
+2026-12-01 15:54:07,969 (client:495) INFO: {'Role': 'Client #6', 'Round': 39, 'Results_raw': {'train_loss': 1.351703, 'train_total': 1, 'train_avg_loss': 1.351703}}
+2026-12-01 15:54:08,122 (client:495) INFO: {'Role': 'Client #2', 'Round': 39, 'Results_raw': {'train_loss': 0.751302, 'train_total': 1, 'train_avg_loss': 0.751302}}
+2026-12-01 15:54:08,201 (server:527) INFO: ----------- Starting a new training round (Round #40) -------------
+2026-12-01 15:54:08,360 (client:495) INFO: {'Role': 'Client #1', 'Round': 40, 'Results_raw': {'train_loss': 1.128299, 'train_total': 1, 'train_avg_loss': 1.128299}}
+2026-12-01 15:54:08,516 (client:495) INFO: {'Role': 'Client #6', 'Round': 40, 'Results_raw': {'train_loss': 1.829753, 'train_total': 1, 'train_avg_loss': 1.829753}}
+2026-12-01 15:54:08,669 (client:495) INFO: {'Role': 'Client #5', 'Round': 40, 'Results_raw': {'train_loss': 1.224609, 'train_total': 1, 'train_avg_loss': 1.224609}}
+2026-12-01 15:54:08,821 (client:495) INFO: {'Role': 'Client #4', 'Round': 40, 'Results_raw': {'train_loss': 1.525748, 'train_total': 1, 'train_avg_loss': 1.525748}}
+2026-12-01 15:54:08,975 (client:495) INFO: {'Role': 'Client #3', 'Round': 40, 'Results_raw': {'train_loss': 1.507199, 'train_total': 1, 'train_avg_loss': 1.507199}}
+2026-12-01 15:54:09,134 (client:495) INFO: {'Role': 'Client #2', 'Round': 40, 'Results_raw': {'train_loss': 1.129908, 'train_total': 1, 'train_avg_loss': 1.129908}}
+2026-12-01 15:54:09,210 (server:527) INFO: ----------- Starting a new training round (Round #41) -------------
+2026-12-01 15:54:09,374 (client:495) INFO: {'Role': 'Client #4', 'Round': 41, 'Results_raw': {'train_loss': 2.890957, 'train_total': 1, 'train_avg_loss': 2.890957}}
+2026-12-01 15:54:09,531 (client:495) INFO: {'Role': 'Client #2', 'Round': 41, 'Results_raw': {'train_loss': 1.012443, 'train_total': 1, 'train_avg_loss': 1.012443}}
+2026-12-01 15:54:09,683 (client:495) INFO: {'Role': 'Client #3', 'Round': 41, 'Results_raw': {'train_loss': 0.558141, 'train_total': 1, 'train_avg_loss': 0.558141}}
+2026-12-01 15:54:09,833 (client:495) INFO: {'Role': 'Client #1', 'Round': 41, 'Results_raw': {'train_loss': 1.816208, 'train_total': 1, 'train_avg_loss': 1.816208}}
+2026-12-01 15:54:09,984 (client:495) INFO: {'Role': 'Client #6', 'Round': 41, 'Results_raw': {'train_loss': 0.782225, 'train_total': 1, 'train_avg_loss': 0.782225}}
+2026-12-01 15:54:10,140 (client:495) INFO: {'Role': 'Client #5', 'Round': 41, 'Results_raw': {'train_loss': 0.47944, 'train_total': 1, 'train_avg_loss': 0.47944}}
+2026-12-01 15:54:10,214 (server:527) INFO: ----------- Starting a new training round (Round #42) -------------
+2026-12-01 15:54:10,375 (client:495) INFO: {'Role': 'Client #4', 'Round': 42, 'Results_raw': {'train_loss': 1.575149, 'train_total': 1, 'train_avg_loss': 1.575149}}
+2026-12-01 15:54:10,527 (client:495) INFO: {'Role': 'Client #1', 'Round': 42, 'Results_raw': {'train_loss': 1.181339, 'train_total': 1, 'train_avg_loss': 1.181339}}
+2026-12-01 15:54:10,688 (client:495) INFO: {'Role': 'Client #6', 'Round': 42, 'Results_raw': {'train_loss': 0.995545, 'train_total': 1, 'train_avg_loss': 0.995545}}
+2026-12-01 15:54:10,845 (client:495) INFO: {'Role': 'Client #5', 'Round': 42, 'Results_raw': {'train_loss': 0.920628, 'train_total': 1, 'train_avg_loss': 0.920628}}
+2026-12-01 15:54:11,001 (client:495) INFO: {'Role': 'Client #2', 'Round': 42, 'Results_raw': {'train_loss': 1.862103, 'train_total': 1, 'train_avg_loss': 1.862103}}
+2026-12-01 15:54:11,155 (client:495) INFO: {'Role': 'Client #3', 'Round': 42, 'Results_raw': {'train_loss': 1.013557, 'train_total': 1, 'train_avg_loss': 1.013557}}
+2026-12-01 15:54:11,230 (server:527) INFO: ----------- Starting a new training round (Round #43) -------------
+2026-12-01 15:54:11,394 (client:495) INFO: {'Role': 'Client #5', 'Round': 43, 'Results_raw': {'train_loss': 2.717434, 'train_total': 1, 'train_avg_loss': 2.717434}}
+2026-12-01 15:54:11,544 (client:495) INFO: {'Role': 'Client #1', 'Round': 43, 'Results_raw': {'train_loss': 1.642033, 'train_total': 1, 'train_avg_loss': 1.642033}}
+2026-12-01 15:54:11,710 (client:495) INFO: {'Role': 'Client #4', 'Round': 43, 'Results_raw': {'train_loss': 1.305145, 'train_total': 1, 'train_avg_loss': 1.305145}}
+2026-12-01 15:54:11,874 (client:495) INFO: {'Role': 'Client #2', 'Round': 43, 'Results_raw': {'train_loss': 0.638953, 'train_total': 1, 'train_avg_loss': 0.638953}}
+2026-12-01 15:54:11,958 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:11,975 (client:495) INFO: {'Role': 'Client #3', 'Round': 43, 'Results_raw': {'train_loss': 0.0, 'train_total': 0, 'train_avg_loss': 0}}
+2026-12-01 15:54:12,126 (client:495) INFO: {'Role': 'Client #6', 'Round': 43, 'Results_raw': {'train_loss': 1.865055, 'train_total': 1, 'train_avg_loss': 1.865055}}
+2026-12-01 15:54:12,201 (server:527) INFO: ----------- Starting a new training round (Round #44) -------------
+2026-12-01 15:54:12,364 (client:495) INFO: {'Role': 'Client #6', 'Round': 44, 'Results_raw': {'train_loss': 1.547561, 'train_total': 1, 'train_avg_loss': 1.547561}}
+2026-12-01 15:54:12,518 (client:495) INFO: {'Role': 'Client #3', 'Round': 44, 'Results_raw': {'train_loss': 0.588835, 'train_total': 1, 'train_avg_loss': 0.588835}}
+2026-12-01 15:54:12,669 (client:495) INFO: {'Role': 'Client #4', 'Round': 44, 'Results_raw': {'train_loss': 1.84239, 'train_total': 1, 'train_avg_loss': 1.84239}}
+2026-12-01 15:54:12,827 (client:495) INFO: {'Role': 'Client #2', 'Round': 44, 'Results_raw': {'train_loss': 0.65553, 'train_total': 1, 'train_avg_loss': 0.65553}}
+2026-12-01 15:54:12,987 (client:495) INFO: {'Role': 'Client #5', 'Round': 44, 'Results_raw': {'train_loss': 1.197203, 'train_total': 1, 'train_avg_loss': 1.197203}}
+2026-12-01 15:54:13,141 (client:495) INFO: {'Role': 'Client #1', 'Round': 44, 'Results_raw': {'train_loss': 0.61313, 'train_total': 1, 'train_avg_loss': 0.61313}}
+2026-12-01 15:54:13,217 (server:527) INFO: ----------- Starting a new training round (Round #45) -------------
+2026-12-01 15:54:13,382 (client:495) INFO: {'Role': 'Client #2', 'Round': 45, 'Results_raw': {'train_loss': 1.246953, 'train_total': 1, 'train_avg_loss': 1.246953}}
+2026-12-01 15:54:13,535 (client:495) INFO: {'Role': 'Client #1', 'Round': 45, 'Results_raw': {'train_loss': 1.066405, 'train_total': 1, 'train_avg_loss': 1.066405}}
+2026-12-01 15:54:13,687 (client:495) INFO: {'Role': 'Client #4', 'Round': 45, 'Results_raw': {'train_loss': 1.239875, 'train_total': 1, 'train_avg_loss': 1.239875}}
+2026-12-01 15:54:13,844 (client:495) INFO: {'Role': 'Client #3', 'Round': 45, 'Results_raw': {'train_loss': 1.228505, 'train_total': 1, 'train_avg_loss': 1.228505}}
+2026-12-01 15:54:13,995 (client:495) INFO: {'Role': 'Client #6', 'Round': 45, 'Results_raw': {'train_loss': 0.110867, 'train_total': 1, 'train_avg_loss': 0.110867}}
+2026-12-01 15:54:14,149 (client:495) INFO: {'Role': 'Client #5', 'Round': 45, 'Results_raw': {'train_loss': 0.863231, 'train_total': 1, 'train_avg_loss': 0.863231}}
+2026-12-01 15:54:14,223 (server:527) INFO: ----------- Starting a new training round (Round #46) -------------
+2026-12-01 15:54:14,383 (client:495) INFO: {'Role': 'Client #6', 'Round': 46, 'Results_raw': {'train_loss': 1.543545, 'train_total': 1, 'train_avg_loss': 1.543545}}
+2026-12-01 15:54:14,536 (client:495) INFO: {'Role': 'Client #3', 'Round': 46, 'Results_raw': {'train_loss': 1.074708, 'train_total': 1, 'train_avg_loss': 1.074708}}
+2026-12-01 15:54:14,685 (client:495) INFO: {'Role': 'Client #1', 'Round': 46, 'Results_raw': {'train_loss': 1.330286, 'train_total': 1, 'train_avg_loss': 1.330286}}
+2026-12-01 15:54:14,839 (client:495) INFO: {'Role': 'Client #5', 'Round': 46, 'Results_raw': {'train_loss': 0.786662, 'train_total': 1, 'train_avg_loss': 0.786662}}
+2026-12-01 15:54:14,994 (client:495) INFO: {'Role': 'Client #4', 'Round': 46, 'Results_raw': {'train_loss': 1.23777, 'train_total': 1, 'train_avg_loss': 1.23777}}
+2026-12-01 15:54:15,171 (client:495) INFO: {'Role': 'Client #2', 'Round': 46, 'Results_raw': {'train_loss': 2.273898, 'train_total': 1, 'train_avg_loss': 2.273898}}
+2026-12-01 15:54:15,252 (server:527) INFO: ----------- Starting a new training round (Round #47) -------------
+2026-12-01 15:54:15,416 (client:495) INFO: {'Role': 'Client #3', 'Round': 47, 'Results_raw': {'train_loss': 0.662579, 'train_total': 1, 'train_avg_loss': 0.662579}}
+2026-12-01 15:54:15,568 (client:495) INFO: {'Role': 'Client #6', 'Round': 47, 'Results_raw': {'train_loss': 1.680257, 'train_total': 1, 'train_avg_loss': 1.680257}}
+2026-12-01 15:54:15,725 (client:495) INFO: {'Role': 'Client #2', 'Round': 47, 'Results_raw': {'train_loss': 0.804947, 'train_total': 1, 'train_avg_loss': 0.804947}}
+2026-12-01 15:54:15,877 (client:495) INFO: {'Role': 'Client #1', 'Round': 47, 'Results_raw': {'train_loss': 1.434274, 'train_total': 1, 'train_avg_loss': 1.434274}}
+2026-12-01 15:54:16,027 (client:495) INFO: {'Role': 'Client #4', 'Round': 47, 'Results_raw': {'train_loss': 0.880804, 'train_total': 1, 'train_avg_loss': 0.880804}}
+2026-12-01 15:54:16,179 (client:495) INFO: {'Role': 'Client #5', 'Round': 47, 'Results_raw': {'train_loss': 1.049192, 'train_total': 1, 'train_avg_loss': 1.049192}}
+2026-12-01 15:54:16,254 (server:527) INFO: ----------- Starting a new training round (Round #48) -------------
+2026-12-01 15:54:16,413 (client:495) INFO: {'Role': 'Client #1', 'Round': 48, 'Results_raw': {'train_loss': 1.123926, 'train_total': 1, 'train_avg_loss': 1.123926}}
+2026-12-01 15:54:16,565 (client:495) INFO: {'Role': 'Client #6', 'Round': 48, 'Results_raw': {'train_loss': 0.635782, 'train_total': 1, 'train_avg_loss': 0.635782}}
+2026-12-01 15:54:16,715 (client:495) INFO: {'Role': 'Client #4', 'Round': 48, 'Results_raw': {'train_loss': 1.40859, 'train_total': 1, 'train_avg_loss': 1.40859}}
+2026-12-01 15:54:16,876 (client:495) INFO: {'Role': 'Client #2', 'Round': 48, 'Results_raw': {'train_loss': 0.322228, 'train_total': 1, 'train_avg_loss': 0.322228}}
+2026-12-01 15:54:17,031 (client:495) INFO: {'Role': 'Client #5', 'Round': 48, 'Results_raw': {'train_loss': 1.514708, 'train_total': 1, 'train_avg_loss': 1.514708}}
+2026-12-01 15:54:17,184 (client:495) INFO: {'Role': 'Client #3', 'Round': 48, 'Results_raw': {'train_loss': 1.448007, 'train_total': 1, 'train_avg_loss': 1.448007}}
+2026-12-01 15:54:17,258 (server:527) INFO: ----------- Starting a new training round (Round #49) -------------
+2026-12-01 15:54:17,427 (client:495) INFO: {'Role': 'Client #1', 'Round': 49, 'Results_raw': {'train_loss': 3.131422, 'train_total': 1, 'train_avg_loss': 3.131422}}
+2026-12-01 15:54:17,584 (client:495) INFO: {'Role': 'Client #6', 'Round': 49, 'Results_raw': {'train_loss': 1.80254, 'train_total': 1, 'train_avg_loss': 1.80254}}
+2026-12-01 15:54:17,738 (client:495) INFO: {'Role': 'Client #3', 'Round': 49, 'Results_raw': {'train_loss': 1.224788, 'train_total': 1, 'train_avg_loss': 1.224788}}
+2026-12-01 15:54:17,902 (client:495) INFO: {'Role': 'Client #2', 'Round': 49, 'Results_raw': {'train_loss': 1.764155, 'train_total': 1, 'train_avg_loss': 1.764155}}
+2026-12-01 15:54:18,062 (client:495) INFO: {'Role': 'Client #4', 'Round': 49, 'Results_raw': {'train_loss': 1.381761, 'train_total': 1, 'train_avg_loss': 1.381761}}
+2026-12-01 15:54:18,218 (client:495) INFO: {'Role': 'Client #5', 'Round': 49, 'Results_raw': {'train_loss': 1.481516, 'train_total': 1, 'train_avg_loss': 1.481516}}
+2026-12-01 15:54:18,293 (server:521) INFO: Server: Starting evaluation at the end of round 49.
+2026-12-01 15:54:18,306 (server:527) INFO: ----------- Starting a new training round (Round #50) -------------
+2026-12-01 15:54:18,802 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:19,294 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:19,563 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:21,160 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:22,725 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:22,987 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:24,066 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:24,502 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:25,132 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:26,442 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:26,596 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:28,201 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:28,395 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:28,748 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:30,972 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:31,007 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:31,401 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:32,073 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:32,298 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:33,105 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:33,174 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:33,209 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:33,244 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:34,522 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:36,605 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:39,759 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:40,263 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:42,221 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:44,343 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:44,526 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
+2026-12-01 15:54:44,726 (trainer:89) WARNING: Skip the batch due to the loss is NaN, it may be caused by exceeding the precision or invalid labels.
